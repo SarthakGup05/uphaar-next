@@ -111,7 +111,7 @@ export function AdminSidebar({ className }: SidebarProps) {
                     <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6 justify-between">
                         {!collapsed && <Link href="/" className="flex items-center gap-2 font-semibold">
                             <Package className="h-6 w-6" />
-                            <span className="">Uphaar</span>
+                            <span className="">The Uphaar Box</span>
                         </Link>}
                         <Button variant="ghost" size="icon" onClick={() => setCollapsed(!collapsed)} className="ml-auto">
                             {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
@@ -155,7 +155,7 @@ export function AdminSidebar({ className }: SidebarProps) {
                             className="flex items-center gap-2 text-lg font-semibold"
                         >
                             <Package className="h-6 w-6" />
-                            <span className="sr-only">Uphaar Inc</span>
+                            <span className="sr-only">The Uphaar Box</span>
                         </Link>
                         {routes.map((route) => (
                             <Link

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Instagram, Facebook, Mail } from "lucide-react";
+import { Instagram, Facebook, Mail, Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
@@ -14,13 +14,19 @@ export default function Footer() {
 
           {/* Brand Column */}
           <div className="space-y-4">
-            <Link href="/" className="block relative h-24 w-72 transition-opacity hover:opacity-90">
-              <Image
-                src="/logo.png"
-                alt="Uphaar by Niharika"
-                fill
-                className="object-contain object-left mix-blend-multiply"
+            <Link href="/" className="flex items-center gap-2.5 group transition-all duration-300">
+              <Gift 
+                strokeWidth={1.5} 
+                className="w-8 h-8 text-[#5F6F52] group-hover:text-[#3A4D39] transition-colors duration-300"
               />
+              <div className="flex flex-col leading-[1.1] items-start text-left">
+                <span className="font-serif font-bold tracking-widest text-base sm:text-lg text-stone-900 group-hover:text-[#5F6F52] transition-colors duration-300 uppercase">
+                  The Uphaar
+                </span>
+                <span className="font-serif font-light tracking-[0.25em] text-xs sm:text-sm text-stone-500 group-hover:text-[#5F6F52]/80 transition-colors duration-300 uppercase mt-0.5">
+                  Box
+                </span>
+              </div>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
               Handcrafted with love. We bring sustainable, artistic, and unique décor pieces to your modern home.
@@ -77,7 +83,7 @@ export default function Footer() {
 
         {/* Bottom Section */}
         <div className="flex flex-col items-center justify-between gap-4 text-xs text-muted-foreground md:flex-row">
-          <p>© {new Date().getFullYear()} Uphaar by Niharika. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} The Uphaar Box. All rights reserved.</p>
           <div className="flex gap-6">
             <Link href="/policies" className="hover:text-primary">Terms & Policies</Link>
           </div>
