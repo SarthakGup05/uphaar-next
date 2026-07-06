@@ -28,7 +28,7 @@ export default function AboutPage() {
     <div className="bg-background min-h-screen">
       
       {/* SECTION 1: HERO & BRAND STORY */}
-      <section className="relative py-20 md:py-32 overflow-hidden">
+      <section className="relative py-10 md:py-16 overflow-hidden">
         <div className="container mx-auto px-4 text-center z-10 relative">
           <motion.div 
             initial="hidden" 
@@ -40,7 +40,7 @@ export default function AboutPage() {
               Est. 2024
             </Badge>
             <h1 className="font-serif text-5xl md:text-8xl font-bold text-foreground mb-6">
-              Uphaar <span className="text-3xl md:text-5xl font-normal italic text-secondary">by Niharika</span>
+              The Uphaar Box <span className="text-3xl md:text-5xl font-normal italic text-secondary">by Niharika</span>
             </h1>
             <p className="text-lg md:text-2xl text-muted-foreground leading-relaxed max-w-2xl mx-auto">
               "Uphaar" means <em>Gift</em>. <br/>
@@ -55,7 +55,7 @@ export default function AboutPage() {
       </section>
 
       {/* SECTION 2: MEET NIHARIKA */}
-      <section className="py-16 bg-stone-50/50">
+      <section className="py-10 md:py-12 bg-stone-50/50">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             
@@ -70,7 +70,7 @@ export default function AboutPage() {
                 {/* Replace with Niharika's photo */}
                 <Image
                   src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=800&auto=format&fit=crop" 
-                  alt="Niharika - Founder of Uphar" 
+                  alt="Niharika - Founder of The Uphaar Box" 
                   fill
                   className="object-cover"
                 />
@@ -90,14 +90,14 @@ export default function AboutPage() {
               </h2>
               <h3 className="text-xl font-medium text-secondary">Artist & Creator</h3>
               <p className="text-muted-foreground leading-relaxed">
-                Uphar began with a simple idea: the joy of creating something with my own hands. 
+                The Uphaar Box began with a simple idea: the joy of creating something with my own hands. 
                 I fell in love with the unpredictability of resin, the warmth of soy wax, and the 
                 raw strength of concrete.
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 Every piece in this shop is poured, sanded, and packaged by me. 
                 I don't just sell decor; I sell a piece of my time, my vision, and my heart. 
-                I hope you find a Uphar here that speaks to you.
+                I hope you find a creation here that speaks to you.
               </p>
               
               <div className="pt-4 font-serif text-3xl text-primary opacity-80 italic">
@@ -110,10 +110,10 @@ export default function AboutPage() {
       </section>
 
       {/* SECTION 3: THE VALUES */}
-      <section className="py-24 container mx-auto px-4">
-        <div className="text-center max-w-2xl mx-auto mb-16">
+      <section className="py-12 md:py-16 container mx-auto px-4">
+        <div className="text-center max-w-2xl mx-auto mb-8">
           <h2 className="font-serif text-3xl font-bold mb-4">The Art of Gifting</h2>
-          <p className="text-muted-foreground">What makes a Uphar special?</p>
+          <p className="text-muted-foreground">What makes The Uphaar Box special?</p>
         </div>
 
         <motion.div 
@@ -159,7 +159,7 @@ export default function AboutPage() {
       </section>
 
       {/* SECTION 4: STATS STRIP */}
-      <section className="py-16 bg-primary text-primary-foreground">
+      <section className="py-10 md:py-12 bg-primary text-primary-foreground">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-primary-foreground/20">
             <div className="space-y-2">
@@ -187,8 +187,8 @@ export default function AboutPage() {
       </section>
       
       {/* SECTION 5: CTA */}
-      <section className="py-24 text-center">
-        <h2 className="font-serif text-3xl md:text-5xl font-bold mb-6">Find the perfect Uphar.</h2>
+      <section className="py-12 md:py-16 text-center">
+        <h2 className="font-serif text-3xl md:text-5xl font-bold mb-6">Find the perfect gift box.</h2>
           <Link href="/shop">
         <Button size="lg" className="cursor-pointer rounded-full px-8 h-12 text-lg">
           Browse Collection

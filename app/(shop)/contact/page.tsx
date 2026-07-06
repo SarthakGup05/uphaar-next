@@ -31,7 +31,7 @@ export default function ContactPage() {
     <div className="min-h-screen bg-background">
 
       {/* 1. HERO SECTION */}
-      <section className="relative w-full bg-primary/5 py-20 text-center md:py-32">
+      <section className="relative w-full bg-primary/5 py-10 text-center md:py-16">
         <div className="container px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -53,7 +53,7 @@ export default function ContactPage() {
       </section>
 
       {/* 2. MAIN CONTENT SPLIT */}
-      <div className="container mx-auto px-4 py-16 md:py-24">
+      <div className="container mx-auto px-4 py-10 md:py-14">
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -178,7 +178,7 @@ export default function ContactPage() {
       </div>
 
       {/* 3. FAQ TEASER */}
-      <section className="border-t border-border bg-stone-50 py-16 text-center">
+      <section className="border-t border-border bg-stone-50 py-10 text-center">
         <div className="container px-4">
           <h2 className="mb-4 font-serif text-2xl font-bold">Frequently Asked Questions</h2>
           <p className="mx-auto mb-8 max-w-lg text-muted-foreground">
