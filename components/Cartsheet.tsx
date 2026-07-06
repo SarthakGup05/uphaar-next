@@ -13,7 +13,7 @@ import api from "@/lib/axios";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
-export function CartSheet() {
+export function CartSheet({ className }: { className?: string }) {
   // Access state and actions from the store
   const { items, removeItem, total, subtotal, shipping, totalItems, applyCoupon, removeCoupon, coupon } = useCartStore();
   const [couponCode, setCouponCode] = useState("");
@@ -27,7 +27,7 @@ export function CartSheet() {
 
   if (!isMounted) {
     return (
-      <Button variant="ghost" size="icon" className="relative hover:text-primary">
+      <Button variant="ghost" size="icon" className={cn("relative hover:text-primary", className)}>
         <ShoppingBag className="h-5 w-5" />
       </Button>
     )
@@ -98,7 +98,7 @@ export function CartSheet() {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative hover:text-primary">
+        <Button variant="ghost" size="icon" className={cn("relative hover:text-primary", className)}>
           <ShoppingBag className="h-5 w-5" />
           {itemCount > 0 && (
             <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-[10px] text-white animate-in zoom-in">

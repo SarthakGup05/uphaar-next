@@ -75,10 +75,9 @@ export default function ProductCard({
 
   return (
     <Link href={`/shop/${slug}`} className="group block h-full w-full">
-      <div className="relative flex flex-col h-full bg-white rounded-xl overflow-hidden border border-stone-100 transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:border-stone-200">
+      <div className="relative flex flex-col h-full bg-white rounded-2xl overflow-hidden border border-stone-100 transition-all duration-500 hover:shadow-[0_15px_40px_rgba(0,0,0,0.04)] hover:-translate-y-1 hover:border-stone-200/60">
         
         {/* IMAGE CONTAINER - CHANGED ASPECT RATIO HERE */}
-        {/* aspect-[2/3] makes it taller on mobile vs aspect-[3/4] */}
         <div className="relative aspect-[2/3] md:aspect-[3/4] w-full overflow-hidden bg-stone-50">
           
           {/* Main Image */}
@@ -93,47 +92,47 @@ export default function ProductCard({
           />
 
           {/* Overlay Gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
           {/* TOP ACTIONS */}
           <div className="absolute top-3 inset-x-3 flex justify-between items-start z-10">
             <div className="flex flex-col gap-1.5">
                {/* Sale Tag */}
                {bestCoupon && (
-                <span className="bg-red-600 text-white text-[10px] md:text-[11px] font-bold uppercase tracking-wider px-2 py-1 rounded shadow-sm">
+                <span className="bg-[#A98467] text-white text-[9px] md:text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md shadow-sm">
                   {bestCoupon.discountType === "PERCENTAGE" 
                     ? `-${bestCoupon.discountValue}%` 
                     : `Save ₹${bestCoupon.discountValue}`}
                 </span>
               )}
                {/* Category Tag */}
-               <span className="bg-white/90 backdrop-blur-sm text-stone-900 text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden md:block">
+               <span className="bg-white/95 backdrop-blur-sm text-stone-700 text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden md:block border border-stone-100">
                 {category}
               </span>
             </div>
 
             {/* Wishlist Button */}
-            <button className="h-8 w-8 md:h-9 md:w-9 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-stone-600 hover:bg-white hover:text-red-500 hover:scale-110 transition-all shadow-sm">
-              <Heart className="w-4 h-4 md:w-5 md:h-5" />
+            <button className="h-8 w-8 md:h-9 md:w-9 rounded-full bg-white/95 backdrop-blur-sm flex items-center justify-center text-stone-500 hover:bg-white hover:text-red-500 hover:scale-110 transition-all shadow-sm border border-stone-100/50">
+              <Heart className="w-4 h-4 md:w-4.5 md:h-4.5" />
             </button>
           </div>
 
           {/* QUICK ADD BUTTON (Desktop) */}
-          <div className="absolute inset-x-4 bottom-4 translate-y-[120%] opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out z-20 hidden md:block">
+          <div className="absolute inset-x-3 bottom-3 translate-y-[120%] opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-out z-20 hidden md:block">
             <Button
               onClick={handleQuickAdd}
-              className="w-full bg-white text-stone-900 hover:bg-stone-900 hover:text-white shadow-lg border-none font-medium h-11 rounded-lg tracking-wide"
+              className="w-full bg-white/95 backdrop-blur-sm text-stone-900 hover:bg-[#5F6F52] hover:text-white shadow-md border-none font-bold h-10 rounded-xl tracking-wider text-[11px] uppercase transition-all duration-300"
             >
-              <Plus className="mr-2 h-4 w-4" /> Add to Cart
+              <Plus className="mr-1.5 h-3.5 w-3.5" /> Add to Cart
             </Button>
           </div>
           
           {/* Mobile Quick Add (Always Visible/Easy Touch) */}
           <button 
             onClick={handleQuickAdd}
-            className="md:hidden absolute bottom-3 right-3 h-10 w-10 bg-white/95 text-stone-900 rounded-full shadow-md flex items-center justify-center border border-stone-100 active:scale-95 transition-transform z-20"
+            className="md:hidden absolute bottom-3 right-3 h-9 w-9 bg-white/95 text-stone-900 rounded-full shadow-md flex items-center justify-center border border-stone-150 active:scale-90 transition-transform z-20"
           >
-            <Plus className="h-5 w-5" />
+            <Plus className="h-4.5 w-4.5 text-stone-700" />
           </button>
         </div>
 
@@ -141,24 +140,24 @@ export default function ProductCard({
         <div className="p-4 flex flex-col gap-2 flex-grow">
           {/* Rating */}
           <div className="flex items-center justify-between">
-            <span className="text-[10px] text-stone-400 font-bold tracking-widest uppercase md:hidden truncate max-w-[50%]">{category}</span>
+            <span className="text-[9px] text-stone-400 font-bold tracking-widest uppercase md:hidden truncate max-w-[50%]">{category}</span>
             <StarRating rating={rating} />
           </div>
 
-          {/* Title - Slightly larger on mobile now */}
-          <h3 className="font-serif text-lg md:text-xl leading-snug text-stone-900 group-hover:text-stone-600 transition-colors line-clamp-2">
+          {/* Title */}
+          <h3 className="font-serif text-base md:text-lg font-bold leading-snug text-stone-900 group-hover:text-[#5F6F52] transition-colors line-clamp-2">
             {title}
           </h3>
           
           {/* Price */}
-          <div className="mt-auto pt-2 flex items-baseline gap-2">
+          <div className="mt-auto pt-1 flex items-baseline gap-2">
             {savings > 0 ? (
               <>
-                <span className="text-lg font-bold text-stone-900">₹{finalPrice.toLocaleString()}</span>
-                <span className="text-sm text-stone-400 line-through">₹{price.toLocaleString()}</span>
+                <span className="text-base md:text-lg font-extrabold text-[#5F6F52]">₹{finalPrice.toLocaleString()}</span>
+                <span className="text-xs md:text-sm text-stone-400 line-through">₹{price.toLocaleString()}</span>
               </>
             ) : (
-              <span className="text-lg font-bold text-stone-900">₹{price.toLocaleString()}</span>
+              <span className="text-base md:text-lg font-extrabold text-stone-900">₹{price.toLocaleString()}</span>
             )}
           </div>
         </div>

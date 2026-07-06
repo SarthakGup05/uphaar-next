@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     }
 
     return {
-        title: `${product.title} | Uphaar`,
+        title: `${product.title} | The Uphaar Box`,
         description: product.description.substring(0, 160),
         openGraph: {
             title: product.title,
@@ -75,7 +75,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         sku: product.id.toString(),
         brand: {
             '@type': 'Brand',
-            name: 'Uphaar by Niharika'
+            name: 'The Uphaar Box'
         },
         // --- FIX 2 & 3: Aggregate Rating & Review ---
         aggregateRating: {
@@ -103,7 +103,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             // --- FIX 1 APPLIED HERE ---
             priceValidUntil: priceValidUntil,
             availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-            url: `https://www.uphaarbyniharika.in/products/${product.slug}`,
+            url: `https://theuphaarbox.com/products/${product.slug}`,
 
             // MERCHANT LISTING FIX: Return Policy
             hasMerchantReturnPolicy: {

@@ -245,12 +245,12 @@ export default function CartPage() {
                             </div>
 
                             {/* Coupon Input */}
-                            <div className="mt-8 pt-6 border-t border-stone-100">
-                                <label className="text-sm font-medium text-stone-700 mb-2 block">Have a coupon?</label>
+                            <div className="mt-6 pt-5 border-t border-stone-100">
+                                <label className="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2 block">Have a coupon?</label>
                                 {coupon ? (
                                     <Button
                                         variant="outline"
-                                        className="w-full justify-between text-red-500 border-red-200 hover:bg-red-50 hover:text-red-700 hover:border-red-300"
+                                        className="w-full justify-between text-red-500 border-red-100 hover:bg-red-50/50 hover:text-red-700 hover:border-red-200 rounded-xl"
                                         onClick={handleRemoveCouponAction}
                                     >
                                         Remove Coupon <Trash2 className="h-4 w-4" />
@@ -259,7 +259,7 @@ export default function CartPage() {
                                     <div className="flex gap-2">
                                         <Input
                                             placeholder="Enter code"
-                                            className="bg-stone-50 border-stone-200"
+                                            className="bg-stone-50/50 border-stone-200 rounded-xl h-10 text-sm focus-visible:ring-1 focus-visible:ring-[#5F6F52]"
                                             value={couponCode}
                                             onChange={(e) => setCouponCode(e.target.value)}
                                             onKeyDown={(e) => e.key === "Enter" && handleApplyCoupon()}
@@ -268,7 +268,7 @@ export default function CartPage() {
                                             variant="secondary"
                                             onClick={handleApplyCoupon}
                                             disabled={validatingCoupon || !couponCode}
-                                            className="bg-stone-900 text-white hover:bg-stone-800"
+                                            className="bg-[#5F6F52] text-white hover:bg-[#4d5b43] rounded-xl h-10 font-bold px-5 transition-colors"
                                         >
                                             {validatingCoupon ? "..." : "Apply"}
                                         </Button>
@@ -276,12 +276,21 @@ export default function CartPage() {
                                 )}
                             </div>
 
-                            <Button
-                                onClick={handleWhatsAppCheckout}
-                                className="w-full mt-8 bg-[#25D366] hover:bg-[#128C7E] text-white font-bold h-14 text-lg rounded-xl shadow-lg shadow-green-500/20 active:scale-[0.98] transition-all"
-                            >
-                                Checkout on WhatsApp
-                            </Button>
+                            <div className="mt-8 space-y-3">
+                                <Button
+                                    onClick={() => toast.info("Secure Online checkout (Razorpay) is coming up in the next phase! Please use WhatsApp checkout to place orders now.")}
+                                    className="w-full bg-stone-900 hover:bg-stone-800 text-white font-bold h-14 text-base rounded-xl transition-all shadow-sm active:scale-[0.98] uppercase tracking-wider"
+                                >
+                                    Proceed to Secure Checkout
+                                </Button>
+                                
+                                <Button
+                                    onClick={handleWhatsAppCheckout}
+                                    className="w-full bg-[#25D366] hover:bg-[#128C7E] text-white font-bold h-12 text-sm rounded-xl transition-all active:scale-[0.98] shadow-sm flex items-center justify-center gap-2"
+                                >
+                                    Checkout on WhatsApp (Quick Order)
+                                </Button>
+                            </div>
                             <p className="text-[11px] text-center text-stone-400 mt-3 px-4">
                                 We'll redirect you to WhatsApp with your order details pre-filled.
                             </p>

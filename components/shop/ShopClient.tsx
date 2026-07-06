@@ -94,7 +94,7 @@ function ShopContent() {
         <div className="min-h-screen bg-stone-50/50">
 
             {/* Editorial Header */}
-            <div className="pt-24 pb-12 text-center container mx-auto px-6">
+            <div className="pt-12 pb-6 text-center container mx-auto px-6">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
