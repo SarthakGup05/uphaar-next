@@ -148,7 +148,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
             if (navigator.share) {
                 await navigator.share({
                     title: product.title,
-                    text: `Check out this ${product.title} on Uphaar!`,
+                    text: `Check out this ${product.title} on The Uphaar Box!`,
                     url: window.location.href,
                 });
             } else {
@@ -166,19 +166,22 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
         const hasHalfStar = rating % 1 >= 0.5;
 
         return (
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5">
                 {[...Array(5)].map((_, i) => {
                     if (i < fullStars) {
-                        return <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />;
+                        return <Star key={i} className="w-4 h-4 fill-[#D4AF37] text-[#D4AF37]" />;
                     }
                     if (i === fullStars && hasHalfStar) {
-                        return <StarHalf key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />;
+                        return <StarHalf key={i} className="w-4 h-4 fill-[#D4AF37] text-[#D4AF37]" />;
                     }
                     return <Star key={i} className="w-4 h-4 text-stone-200 fill-stone-100" />;
                 })}
             </div>
         );
     };
+
+    const savings = product.price - finalPrice;
+    const savingsPercent = product.price > 0 ? Math.round((savings / product.price) * 100) : 0;
 
     return (
         <div className="min-h-screen bg-stone-50/30 text-stone-950 pb-24 md:pb-20">
@@ -270,52 +273,53 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
 
                         {/* Trust Signals (Desktop) */}
                         <div className="hidden md:grid grid-cols-3 gap-4 mt-8">
-                            <div className="flex flex-col items-center text-center gap-2 p-4 rounded-xl bg-white border border-stone-100">
-                                <div className="h-10 w-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                            <div className="flex flex-col items-center text-center gap-2 p-4 rounded-xl bg-white border border-stone-100 shadow-sm hover:shadow transition-shadow duration-300">
+                                <div className="h-10 w-10 rounded-full bg-[#5F6F52]/10 flex items-center justify-center text-[#5F6F52]">
                                     <ShieldCheck className="h-5 w-5" />
                                 </div>
-                                <span className="text-xs font-semibold text-stone-600">100% Authentic</span>
+                                <span className="text-xs font-semibold text-stone-700">100% Authentic</span>
                             </div>
-                            <div className="flex flex-col items-center text-center gap-2 p-4 rounded-xl bg-white border border-stone-100">
-                                <div className="h-10 w-10 rounded-full bg-green-50 flex items-center justify-center text-green-600">
+                            <div className="flex flex-col items-center text-center gap-2 p-4 rounded-xl bg-white border border-stone-100 shadow-sm hover:shadow transition-shadow duration-300">
+                                <div className="h-10 w-10 rounded-full bg-[#A98467]/10 flex items-center justify-center text-[#A98467]">
                                     <RotateCcw className="h-5 w-5" />
                                 </div>
-                                <span className="text-xs font-semibold text-stone-600">Easy Returns</span>
+                                <span className="text-xs font-semibold text-stone-700">Easy Returns</span>
                             </div>
-                            <div className="flex flex-col items-center text-center gap-2 p-4 rounded-xl bg-white border border-stone-100">
-                                <div className="h-10 w-10 rounded-full bg-amber-50 flex items-center justify-center text-amber-600">
+                            <div className="flex flex-col items-center text-center gap-2 p-4 rounded-xl bg-white border border-stone-100 shadow-sm hover:shadow transition-shadow duration-300">
+                                <div className="h-10 w-10 rounded-full bg-stone-100 flex items-center justify-center text-stone-600">
                                     <Truck className="h-5 w-5" />
                                 </div>
-                                <span className="text-xs font-semibold text-stone-600">Shipping ₹71</span>
+                                <span className="text-xs font-semibold text-stone-700">Shipping ₹71</span>
                             </div>
                         </div>
                     </div>
 
                     {/* RIGHT COLUMN - DETAILS */}
                     <div className="space-y-6">
-
                         {/* Title Header */}
-                        <div className="bg-white p-5 rounded-2xl border border-stone-100 shadow-sm space-y-4">
+                        <div className="bg-white p-6 rounded-2xl border border-stone-100 shadow-sm space-y-4">
                             <div className="flex items-start justify-between gap-4">
-                                <div className="space-y-1">
-                                    <h1 className="text-2xl md:text-3xl font-bold font-serif text-stone-900 leading-tight">
+                                <div className="space-y-1.5">
+                                    <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#A98467] block">Handcrafted Collection</span>
+                                    <h1 className="text-3xl md:text-4xl font-bold font-serif text-stone-900 leading-tight tracking-wide">
                                         {product.title}
                                     </h1>
                                     
                                     {/* --- UPDATED RATING SECTION (Stars Only) --- */}
-                                    <div className="flex items-center gap-2 pb-1">
+                                    <div className="flex items-center gap-2.5 pb-1">
                                         {renderStars(product.rating)}
+                                        <span className="text-xs text-stone-400 font-medium">({product.rating} / 5.0)</span>
                                     </div>
                                     {/* ------------------------------------------- */}
-
-                                    <p className="text-sm text-stone-500 font-medium pt-1">1 Unit</p>
+ 
+                                    <p className="text-sm text-stone-500 font-medium pt-0.5">1 Unit</p>
                                 </div>
                                 <div className="flex gap-1 shrink-0">
                                     <Button
                                         variant="ghost"
                                         size="icon"
                                         aria-label="Share product"
-                                        className="h-10 w-10 text-stone-400 hover:text-stone-900 hover:bg-stone-100 rounded-full"
+                                        className="h-10 w-10 text-stone-400 hover:text-stone-900 hover:bg-stone-50 rounded-full"
                                         onClick={handleShare}
                                     >
                                         <Share2 className="h-5 w-5" />
@@ -335,14 +339,17 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                                                     initial={{ opacity: 0, y: -10 }}
                                                     animate={{ opacity: 1, y: 0 }}
                                                     exit={{ opacity: 0, y: 10 }}
-                                                    className="flex items-baseline gap-3"
+                                                    className="flex items-center gap-3"
                                                 >
-                                                    <span className="text-3xl font-bold text-green-700 block">
+                                                    <span className="text-3xl font-bold text-stone-950 block">
                                                         ₹{finalPrice.toLocaleString()}
                                                     </span>
-                                                    <span className="text-lg text-stone-400 line-through decoration-stone-400/50">
+                                                    <span className="text-base text-stone-400 line-through decoration-stone-400/50">
                                                         ₹{product.price.toLocaleString()}
                                                     </span>
+                                                    <Badge className="bg-[#5F6F52]/10 hover:bg-[#5F6F52]/20 text-[#5F6F52] text-xs font-semibold px-2 py-0.5 border border-[#5F6F52]/20 shadow-none shrink-0">
+                                                        Save {savingsPercent}%
+                                                    </Badge>
                                                 </motion.div>
                                             ) : (
                                                 <motion.span
@@ -367,16 +374,16 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                                             size="lg"
                                             onClick={handleAdd}
                                             disabled={product.stock === 0}
-                                            className="w-full bg-green-700 hover:bg-green-800 text-white font-bold shadow-sm transition-all active:scale-95"
+                                            className="w-full bg-[#5F6F52] hover:bg-[#4d5b43] text-white font-bold rounded-xl shadow-sm transition-all active:scale-95"
                                         >
                                             {product.stock === 0 ? "Out of Stock" : "ADD"}
                                         </Button>
                                     ) : (
-                                        <div className="flex items-center justify-between h-10 w-full rounded-md bg-green-700 text-white font-bold px-2 shadow-sm">
+                                        <div className="flex items-center justify-between h-10 w-full rounded-xl bg-[#5F6F52] text-white font-bold px-2.5 shadow-sm">
                                             <button
                                                 onClick={handleDecrement}
                                                 aria-label="Decrease quantity"
-                                                className="p-1 hover:bg-green-800 rounded transition"
+                                                className="p-1 hover:bg-[#4d5b43] rounded-lg transition-colors"
                                             >
                                                 <Minus className="h-4 w-4" />
                                             </button>
@@ -384,7 +391,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                                             <button
                                                 onClick={handleIncrement}
                                                 aria-label="Increase quantity"
-                                                className="p-1 hover:bg-green-800 rounded transition"
+                                                className="p-1 hover:bg-[#4d5b43] rounded-lg transition-colors"
                                             >
                                                 <Plus className="h-4 w-4" />
                                             </button>
@@ -398,14 +405,14 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                         {applicableCoupons.length > 0 && (
                             <div className="bg-white p-5 rounded-2xl border border-stone-100 shadow-sm space-y-3">
                                 <h3 className="font-bold text-stone-900 flex items-center gap-2 text-sm uppercase tracking-wide">
-                                    <Badge className="h-5 w-5 p-0 flex items-center justify-center rounded-full bg-blue-600 text-white">%</Badge>
+                                    <Badge className="h-5 w-5 p-0 flex items-center justify-center rounded-full bg-[#A98467] text-white">%</Badge>
                                     Offers for you
                                 </h3>
                                 <div className="space-y-3">
                                     {applicableCoupons.map((coupon) => (
-                                        <div key={coupon.id} className="flex gap-3 items-center justify-between border border-dashed border-stone-200 bg-stone-50/50 p-3 rounded-lg group hover:border-blue-200 hover:bg-blue-50/30 transition-colors">
+                                        <div key={coupon.id} className="flex gap-3 items-center justify-between border border-dashed border-stone-200 bg-stone-50/50 p-3 rounded-xl group hover:border-[#5F6F52]/30 hover:bg-[#5F6F52]/5 transition-colors">
                                             <div className="flex gap-3 items-start">
-                                                <div className="h-8 w-8 shrink-0 flex items-center justify-center bg-white rounded-full border border-stone-100 shadow-sm text-blue-600 font-bold text-xs">
+                                                <div className="h-8 w-8 shrink-0 flex items-center justify-center bg-white rounded-full border border-stone-100 shadow-sm text-[#A98467] font-bold text-xs">
                                                     <Star className="h-4 w-4 fill-current" />
                                                 </div>
                                                 <div>
@@ -413,7 +420,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                                                         Code: <span className="font-mono">{coupon.code}</span>
                                                     </p>
                                                     <p className="text-xs text-stone-500 mt-0.5">
-                                                        Get <span className="text-green-700 font-bold">{coupon.discountType === "PERCENTAGE" ? `${coupon.discountValue}% OFF` : `₹${coupon.discountValue} OFF`}</span>
+                                                        Get <span className="text-[#5F6F52] font-bold">{coupon.discountType === "PERCENTAGE" ? `${coupon.discountValue}% OFF` : `₹${coupon.discountValue} OFF`}</span>
                                                         {' '}on orders above ₹{coupon.minOrderValue || 0}
                                                     </p>
                                                 </div>
@@ -423,7 +430,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                                                 <button
                                                     onClick={() => handleApplyLocal(coupon.code, parseFloat(coupon.discountValue), coupon.discountType)}
                                                     className={cn(
-                                                        "text-xs font-semibold px-3 py-1.5 rounded-md transition-all border",
+                                                        "text-xs font-semibold px-3 py-1.5 rounded-lg transition-all border",
                                                         appliedDiscount?.code === coupon.code
                                                             ? "bg-stone-900 text-white border-stone-900 hover:bg-stone-800"
                                                             : "bg-white text-stone-900 border-stone-200 hover:border-stone-900"
@@ -436,11 +443,11 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                                                     whileTap={{ scale: 0.95 }}
                                                     onClick={() => handleCopyCoupon(coupon.code)}
                                                     aria-label="Copy coupon code"
-                                                    className="h-8 w-8 flex items-center justify-center bg-white border border-stone-200 rounded-md text-stone-500 hover:text-blue-600 hover:border-blue-200 transition-colors"
+                                                    className="h-8 w-8 flex items-center justify-center bg-white border border-stone-200 rounded-lg text-stone-500 hover:text-[#5F6F52] hover:border-[#5F6F52]/40 transition-colors"
                                                     title="Copy Code"
                                                 >
                                                     {copiedCoupon === coupon.code ? (
-                                                        <Check className="h-4 w-4 text-green-600" />
+                                                        <Check className="h-4 w-4 text-[#5F6F52]" />
                                                     ) : (
                                                         <Copy className="h-4 w-4" />
                                                     )}
@@ -457,27 +464,56 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                             <h3 className="font-bold text-stone-900 text-sm uppercase tracking-wide">Product Details</h3>
 
                             <div className="grid grid-cols-2 gap-4">
-                                <div className="p-3 bg-stone-50 rounded-lg">
+                                <div className="p-3 bg-stone-50 rounded-lg border border-stone-100/50">
                                     <span className="text-xs text-stone-500 uppercase tracking-wider font-semibold">Category</span>
-                                    <p className="text-sm font-medium text-stone-900 mt-1">{product.category}</p>
+                                    <p className="text-sm font-semibold text-stone-900 mt-1">{product.category}</p>
                                 </div>
-                                <div className="p-3 bg-stone-50 rounded-lg">
+                                <div className="p-3 bg-stone-50 rounded-lg border border-stone-100/50">
                                     <span className="text-xs text-stone-500 uppercase tracking-wider font-semibold">Material</span>
-                                    <p className="text-sm font-medium text-stone-900 mt-1">Premium Quality</p>
+                                    <p className="text-sm font-semibold text-stone-900 mt-1">Premium Quality</p>
                                 </div>
                             </div>
 
-                            <div className="text-sm leading-relaxed text-stone-600 space-y-2">
+                            <div className="text-sm leading-relaxed text-stone-600 space-y-2 pt-1">
                                 <p>{product.description}</p>
                             </div>
 
                             <Accordion type="single" collapsible className="w-full border-t border-stone-100">
+                                <AccordionItem value="craft" className="border-b border-stone-100">
+                                    <AccordionTrigger className="text-sm font-semibold hover:no-underline py-3 text-stone-900 font-serif">
+                                        Artisanal Craftsmanship
+                                    </AccordionTrigger>
+                                    <AccordionContent className="text-stone-600 text-sm leading-relaxed pb-3 space-y-2">
+                                        <p>
+                                            Every item from The Uphaar Box is individually handcrafted by skilled artisans. 
+                                            Our concrete pieces are cured for several days and finished with protective sealants, 
+                                            while our soy candles are hand-poured in micro-batches using premium clean-burning oils.
+                                        </p>
+                                        <p className="text-[11px] text-[#A98467] italic font-medium">
+                                            Note: Minor variations in texture, bubbles, and shading are hallmarks of unique, handmade objects.
+                                        </p>
+                                    </AccordionContent>
+                                </AccordionItem>
+
+                                <AccordionItem value="care" className="border-b border-stone-100">
+                                    <AccordionTrigger className="text-sm font-semibold hover:no-underline py-3 text-stone-900 font-serif">
+                                        Care Instructions
+                                    </AccordionTrigger>
+                                    <AccordionContent className="text-stone-600 text-sm leading-relaxed pb-3">
+                                        <ul className="space-y-1.5 list-disc list-inside">
+                                            <li><span className="font-semibold text-stone-850">Soy Candles:</span> Trim wick to 1/4" before lighting. Burn for a minimum of 2 hours initially to avoid tunneling.</li>
+                                            <li><span className="font-semibold text-stone-850">Concrete & Resin:</span> Clean with a soft, slightly damp lint-free cloth. Do not soak in water or expose to direct heat.</li>
+                                        </ul>
+                                    </AccordionContent>
+                                </AccordionItem>
+
                                 <AccordionItem value="shipping" className="border-b-0">
-                                    <AccordionTrigger className="text-sm font-medium hover:no-underline py-3 text-stone-900">
+                                    <AccordionTrigger className="text-sm font-semibold hover:no-underline py-3 text-stone-900 font-serif">
                                         Shipping & Returns Policy
                                     </AccordionTrigger>
-                                    <AccordionContent className="text-stone-500 text-sm pb-2">
-                                        Flat shipping rate of ₹71 on all orders. Easy returns within 7 days of delivery.
+                                    <AccordionContent className="text-stone-600 text-sm leading-relaxed pb-2">
+                                        We offer safe, eco-friendly transit packaging. Flat-rate shipping of ₹71 applies across all pin codes. 
+                                        Returns or replacements are accepted within 7 days of delivery for damaged or defective items.
                                     </AccordionContent>
                                 </AccordionItem>
                             </Accordion>
@@ -487,27 +523,27 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
             </div>
 
             {/* Mobile Fixed Bottom Bar */}
-            <div className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-stone-200 p-3 md:hidden shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
+            <div className="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-stone-200 p-3 md:hidden shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
                 {cartQty === 0 ? (
                     <Button
                         size="lg"
                         onClick={handleAdd}
                         disabled={product.stock === 0}
-                        className="w-full h-12 bg-green-700 hover:bg-green-800 text-white font-bold rounded-xl shadow-sm"
+                        className="w-full h-12 bg-[#5F6F52] hover:bg-[#4d5b43] text-white font-bold rounded-xl shadow-sm"
                     >
                         <ShoppingBag className="mr-2 h-5 w-5" />
                         {product.stock === 0 ? "Out of Stock" : `ADD FOR ₹${finalPrice.toLocaleString()}`}
                     </Button>
                 ) : (
                     <div className="flex items-center justify-between gap-4">
-                        <div className="flex items-center justify-between h-12 w-32 rounded-xl bg-stone-100 px-2 font-bold text-stone-900">
+                        <div className="flex items-center justify-between h-12 w-32 rounded-xl bg-stone-100/80 px-2 font-bold text-stone-900">
                             <button onClick={handleDecrement} aria-label="Decrease quantity" className="p-2 bg-white rounded-lg shadow-sm"><Minus className="h-4 w-4" /></button>
                             <span>{cartQty}</span>
                             <button onClick={handleIncrement} aria-label="Increase quantity" className="p-2 bg-white rounded-lg shadow-sm"><Plus className="h-4 w-4" /></button>
                         </div>
                         <Link href="/cart" className="flex-1">
-                            <Button className="w-full h-12 bg-green-700 hover:bg-green-800 text-white font-bold rounded-xl">
-                                View Cart <span className="ml-2 bg-green-900/40 px-2 py-0.5 rounded text-xs">₹{(finalPrice * cartQty).toLocaleString()}</span>
+                            <Button className="w-full h-12 bg-[#5F6F52] hover:bg-[#4d5b43] text-white font-bold rounded-xl">
+                                View Cart <span className="ml-2 bg-[#4d5b43] px-2 py-0.5 rounded text-xs">₹{(finalPrice * cartQty).toLocaleString()}</span>
                             </Button>
                         </Link>
                     </div>

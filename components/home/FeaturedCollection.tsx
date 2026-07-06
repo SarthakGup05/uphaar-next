@@ -40,11 +40,12 @@ export default function FeaturedCollection() {
   }, []);
 
   return (
-    <section className="bg-secondary/5 py-24">
+    <section className="bg-secondary/5 py-12 md:py-16">
       <div className="container mx-auto px-4">
-        <div className="flex flex-col items-center text-center mb-12">
-          <span className="text-sm font-bold uppercase tracking-widest text-primary">Handpicked Favorites</span>
-          <h2 className="mt-3 font-serif text-3xl font-bold md:text-4xl text-foreground">Weekly Best Sellers</h2>
+        <div className="flex flex-col items-center text-center mb-8 md:mb-10">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#A98467] mb-2 block">Handpicked Favorites</span>
+          <h2 className="font-serif text-3xl font-bold md:text-4xl text-stone-900 tracking-tight">Weekly Best Sellers</h2>
+          <div className="h-[2px] w-12 bg-[#5F6F52] mt-4 rounded-full" />
         </div>
 
         {loading ? (
@@ -65,7 +66,7 @@ export default function FeaturedCollection() {
           </div>
         )}
 
-        <div className="mt-16 flex justify-center">
+        <div className="mt-8 md:mt-10 flex justify-center">
           <Link href="/shop">
             <Button variant="outline" size="lg" className="px-8 border-primary text-primary hover:bg-primary hover:text-white">
               View All Products

@@ -79,7 +79,7 @@ export default function Hero({ initialSlides = [] }: { initialSlides?: Slide[] }
   }
 
   return (
-    <section className="relative h-[85vh] min-h-[600px] w-full overflow-hidden bg-background">
+    <section className="relative h-[80vh] md:h-screen w-full overflow-hidden bg-background">
       <AnimatePresence initial={false} custom={direction} mode="popLayout">
         <m.div
           key={page}
@@ -124,14 +124,14 @@ export default function Hero({ initialSlides = [] }: { initialSlides?: Slide[] }
                 fetchPriority="high"
               />
             </m.div>
-            {/* Premium Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+            {/* Moody Vignette & Dark Overlay to replicate mockup atmosphere */}
+            <div className="absolute inset-0 bg-black/45" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_15%,rgba(0,0,0,0.8)_100%)]" />
           </div>
 
           {/* Text Content */}
-          <div className="absolute inset-0 flex items-center justify-center text-center px-4 md:px-20">
-            <div className="max-w-4xl text-white pt-10 md:pt-20 mx-auto">
+          <div className="absolute inset-0 flex items-center justify-center text-center px-6 md:px-20">
+            <div className="max-w-5xl text-white pt-6 md:pt-10 mx-auto">
               <m.div
                 key={`text-${page}`}
                 initial="hidden"
@@ -141,26 +141,48 @@ export default function Hero({ initialSlides = [] }: { initialSlides?: Slide[] }
                   visible: { transition: { staggerChildren: 0.15 } }
                 }}
               >
-                <m.div variants={textVariants} className="mb-4 md:mb-6 flex items-center justify-center gap-3">
-                  <span className="h-px w-8 md:w-12 bg-accent/80"></span>
-                  <span className="text-xs md:text-sm font-semibold uppercase tracking-[0.2em] text-accent">
-                    Handcrafted Luxury
-                  </span>
-                  <span className="h-px w-8 md:w-12 bg-accent/80"></span>
-                </m.div>
+                <m.p
+                  variants={textVariants}
+                  className="text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] text-[#D4AF37] mb-4 md:mb-6"
+                >
+                  HANDCRAFTED ART & DECOR • EST. 2024
+                </m.p>
 
-                <m.h1 variants={textVariants} className="mb-4 md:mb-6 font-serif text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold leading-tight drop-shadow-lg">
+                <m.h1
+                  variants={textVariants}
+                  className="mb-6 md:mb-8 font-serif text-5xl sm:text-6xl md:text-8xl lg:text-[6rem] font-normal leading-[1.05] tracking-tight text-white drop-shadow-2xl max-w-4xl mx-auto"
+                >
                   {currentSlide.title}
                 </m.h1>
 
-                <m.p variants={textVariants} className="mb-8 md:mb-10 text-base sm:text-lg md:text-2xl font-light leading-relaxed text-white/90 mx-auto max-w-lg md:max-w-2xl drop-shadow-sm">
+                <m.p
+                  variants={textVariants}
+                  className="mb-8 md:mb-10 text-sm sm:text-base md:text-lg font-light leading-relaxed text-white/80 mx-auto max-w-lg md:max-w-xl tracking-wide"
+                >
                   {currentSlide.subtitle}
                 </m.p>
 
-                <m.div variants={textVariants} className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                  <Button asChild size="lg" className="w-full sm:w-auto h-12 md:h-14 rounded-full bg-white px-8 text-base font-semibold text-black transition-all hover:bg-stone-200 hover:scale-105 active:scale-95">
+                <m.div
+                  variants={textVariants}
+                  className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6"
+                >
+                  <Button
+                    asChild
+                    size="lg"
+                    className="w-full sm:w-auto h-12 md:h-13 rounded-none border border-white/50 bg-transparent text-white px-8 text-xs md:text-sm font-bold uppercase tracking-[0.2em] transition-all duration-300 hover:bg-white hover:text-stone-950 hover:border-white active:scale-98"
+                  >
                     <Link href="/shop">
-                      Shop Collection
+                      {currentSlide.cta || "Shop Collection"}
+                    </Link>
+                  </Button>
+                  
+                  <Button
+                    asChild
+                    size="lg"
+                    className="w-full sm:w-auto h-12 md:h-13 rounded-none border border-white/30 bg-transparent text-white px-8 text-xs md:text-sm font-bold uppercase tracking-[0.2em] transition-all duration-300 hover:bg-[#5F6F52] hover:text-white hover:border-[#5F6F52] active:scale-98"
+                  >
+                    <Link href="/workshops">
+                      Explore Workshops
                     </Link>
                   </Button>
                 </m.div>

@@ -1,7 +1,7 @@
 import Hero from "@/components/home/Hero";
 import CategoryGrid from "@/components/home/CategoryGrid";
 import FeaturedCollection from "@/components/home/FeaturedCollection";
-import AboutPage from "./about/page";
+import AboutSection from "@/components/home/AboutSection";
 import { db } from "@/lib/db";
 import { heroSlides } from "@/lib/db/schema";
 import { asc } from "drizzle-orm";
@@ -23,7 +23,7 @@ export default async function Home() {
       <Hero initialSlides={formattedSlides} />
       <CategoryGrid />
       <FeaturedCollection />
-      <AboutPage />
+      <AboutSection />
     </main>
   );
 }
