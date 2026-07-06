@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Lato } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/provider";
 import { Toaster } from "@/components/ui/sonner";
 import { Toaster as HotToaster } from "react-hot-toast";
 import Script from "next/script";
 
-const playfair = Playfair_Display({
+const cormorant = Cormorant_Garamond({
+  weight: ["300", "400", "500", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-cormorant",
   display: "swap",
 });
 
-const lato = Lato({
-  weight: ["300", "400", "700"],
+const plusJakarta = Plus_Jakarta_Sans({
+  weight: ["300", "400", "500", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-lato",
+  variable: "--font-plus-jakarta",
   display: "swap",
 });
 
@@ -25,8 +26,8 @@ export const metadata: Metadata = {
     canonical: './',
   },
   title: {
-    default: "Uphaar by Niharika | Handcrafted Resin Art & Aesthetic Gifts",
-    template: "%s | Uphaar by Niharika",
+    default: "The Uphaar Box | Handcrafted Resin Art & Aesthetic Gifts",
+    template: "%s | The Uphaar Box",
   },
   description: "Discover exclusive handcrafted resin art, luxury soy candles, concrete homeware, and curated gift hampers. Shop unique, aesthetic gifts for birthdays, weddings, and corporate events.",
   keywords: [
@@ -44,22 +45,22 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    siteName: "Uphaar by Niharika",
-    title: "Uphaar by Niharika | Handcrafted Resin Art & Aesthetic Gifts",
+    siteName: "The Uphaar Box",
+    title: "The Uphaar Box | Handcrafted Resin Art & Aesthetic Gifts",
     description: "Discover exclusive handcrafted resin art, luxury soy candles, concrete homeware, and curated gift hampers.",
     url: './',
     images: [
       {
-        url: '/logo.jpeg',
+        url: '/logo-new.png',
         width: 800,
         height: 600,
-        alt: 'Uphaar by Niharika',
+        alt: 'The Uphaar Box',
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Uphaar by Niharika | Handcrafted Resin Art & Aesthetic Gifts",
+    title: "The Uphaar Box | Handcrafted Resin Art & Aesthetic Gifts",
     description: "Discover exclusive handcrafted resin art, luxury soy candles, concrete homeware, and curated gift hampers.",
   },
 };
@@ -72,7 +73,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${playfair.variable} ${lato.variable} bg-background text-text antialiased overflow-x-hidden`}
+        className={`${cormorant.variable} ${plusJakarta.variable} bg-background text-text antialiased overflow-x-hidden`}
       >
         <noscript>
           <iframe
