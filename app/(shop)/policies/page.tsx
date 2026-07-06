@@ -2,7 +2,7 @@ import React from 'react';
 import { Separator } from "@/components/ui/separator";
 
 export const metadata = {
-    title: 'Policies | Uphaar by Niharika',
+    title: 'Policies | The Uphaar Box',
     description: 'Read our Terms of Service, Privacy Policy, Refund Policy, and Shipping Information.',
 };
 
@@ -14,7 +14,7 @@ export default function PoliciesPage() {
                     Terms & Policies
                 </h1>
                 <p className="text-stone-500 text-lg">
-                    Everything you need to know about shopping with Uphaar
+                    Everything you need to know about shopping with The Uphaar Box
                 </p>
             </div>
 
@@ -25,7 +25,7 @@ export default function PoliciesPage() {
                     <div className="prose prose-stone max-w-none text-stone-600 leading-relaxed">
                         <p><strong>Effective Date:</strong> January 28, 2026</p>
                         <p className="mt-4">
-                            At <strong>Uphaar by Niharika</strong>, we value your trust and are committed to protecting your personal information.
+                            At <strong>The Uphaar Box</strong>, we value your trust and are committed to protecting your personal information.
                             This Privacy Policy explains how we collect, use, and safeguard your data when you visit our website or make a purchase.
                         </p>
 
@@ -116,12 +116,12 @@ export default function PoliciesPage() {
                     <h2 className="text-2xl font-serif font-semibold mb-4 text-stone-900">Terms of Service</h2>
                     <div className="prose prose-stone max-w-none text-stone-600 leading-relaxed">
                         <p>
-                            By accessing or using the Uphaar by Niharika website, you agree to be bound by these terms.
+                            By accessing or using The Uphaar Box website, you agree to be bound by these terms.
                         </p>
 
                         <h3 className="text-lg font-semibold text-stone-800 mt-6 mb-2">1. Intellectual Property</h3>
                         <p>
-                            All content, including images, designs, logos, and text, is the property of Uphaar by Niharika. You may not use our
+                            All content, including images, designs, logos, and text, is the property of The Uphaar Box. You may not use our
                             content for commercial purposes without prior written permission.
                         </p>
 
@@ -133,12 +133,12 @@ export default function PoliciesPage() {
 
                         <h3 className="text-lg font-semibold text-stone-800 mt-6 mb-2">3. Limitation of Liability</h3>
                         <p>
-                            Uphaar by Niharika shall not be liable for any indirect, incidental, or consequential damages arising arising from
+                            The Uphaar Box shall not be liable for any indirect, incidental, or consequential damages arising from
                             the use of our products or website.
                         </p>
 
                         <p className="mt-6 text-sm text-stone-500 italic">
-                            Questions? Contact us at support@uphaarbyniharika.in
+                            Questions? Contact us at support@theuphaarbox.com
                         </p>
                     </div>
                 </section>

@@ -76,10 +76,10 @@ const faqs = [
 
 export default function FAQPage() {
     return (
-        <div className="min-h-screen bg-background pb-20">
+        <div className="min-h-screen bg-background pb-10">
 
             {/* 1. Hero Section */}
-            <section className="relative w-full bg-primary/5 py-20 text-center md:py-32">
+            <section className="relative w-full bg-primary/5 py-10 text-center md:py-16">
                 <div className="container px-4">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -105,7 +105,7 @@ export default function FAQPage() {
             </section>
 
             {/* 2. FAQ Accordion */}
-            <div className="container mx-auto max-w-3xl px-4 py-16">
+            <div className="container mx-auto max-w-3xl px-4 py-10">
                 {faqs.map((section, idx) => (
                     <motion.div
                         key={section.category}
@@ -136,7 +136,7 @@ export default function FAQPage() {
 
             {/* 3. CTA Section */}
             <section className="container mx-auto px-4">
-                <div className="rounded-2xl bg-stone-900 px-6 py-12 text-center text-white md:px-12 md:py-16">
+                <div className="rounded-2xl bg-stone-900 px-6 py-8 text-center text-white md:px-12 md:py-10">
                     <h2 className="font-serif text-2xl font-bold md:text-3xl">Still have questions?</h2>
                     <p className="mx-auto mt-4 max-w-lg text-white/80">
                         Can't find the answer you're looking for? Please chat to our friendly team.
