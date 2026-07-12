@@ -60,6 +60,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         description: product.description,
         category: product.category,
         stock: product.stock,
+        fragrances: product.fragrances || [],
     };
 
     const validDate = new Date();
