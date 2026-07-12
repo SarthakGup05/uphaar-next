@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Instagram, Facebook, Mail, Gift } from "lucide-react";
+import { Instagram, Facebook, Mail, Gift, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
@@ -84,6 +84,19 @@ export default function Footer() {
         {/* Bottom Section */}
         <div className="flex flex-col items-center justify-between gap-4 text-xs text-muted-foreground md:flex-row">
           <p>© {new Date().getFullYear()} The Uphaar Box. All rights reserved.</p>
+          <div className="flex items-center gap-1">
+            <span>Designed & developed with</span>
+            <Heart className="h-3.5 w-3.5 text-red-500 fill-red-500 inline" />
+            <span>by</span>
+            <a
+              href="https://saarthak.xyz/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-[#5F6F52] font-medium transition-colors"
+            >
+              saarthak.xyz
+            </a>
+          </div>
           <div className="flex gap-6">
             <Link href="/policies" className="hover:text-primary">Terms & Policies</Link>
           </div>
