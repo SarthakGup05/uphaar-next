@@ -55,6 +55,7 @@ export default function EditProductPage({ params }: PageProps) {
             imageUrl: "",
             heroImageUrl: "",
             images: [],
+            fragrances: [],
         },
     });
 
@@ -71,11 +72,13 @@ export default function EditProductPage({ params }: PageProps) {
                 imageUrl: product.image,
                 heroImageUrl: product.heroImage || "",
                 images: product.images || [],
+                fragrances: product.fragrances || [],
             });
         }
     }, [product, form]);
 
     const isSubmitting = form.formState.isSubmitting;
+    const selectedCategory = form.watch("category");
 
     const onSubmit = async (values: ProductFormValues) => {
         try {
@@ -87,6 +90,7 @@ export default function EditProductPage({ params }: PageProps) {
                     image: values.imageUrl, // Map imageUrl to image for DB
                     heroImage: values.heroImageUrl || null,
                     images: values.images,
+                    fragrances: values.category === "Candles" ? values.fragrances : [],
                 }),
             });
 
@@ -258,6 +262,35 @@ export default function EditProductPage({ params }: PageProps) {
                                 </FormItem>
                             )}
                         />
+
+                        {selectedCategory === "Candles" && (
+                            <div className="space-y-3 rounded-lg border border-stone-200 p-4 bg-stone-50/50">
+                                <FormLabel className="text-sm font-semibold text-stone-900 block">Fragrances (Optional)</FormLabel>
+                                <div className="grid grid-cols-2 gap-3 pt-1">
+                                    {["Lavender", "Rose", "Coffee", "Sandalwood"].map((fragrance) => {
+                                        const currentFragrances = form.watch("fragrances") || [];
+                                        const isChecked = currentFragrances.includes(fragrance);
+                                        return (
+                                            <label key={fragrance} className="flex items-center gap-2 text-sm text-stone-700 font-medium cursor-pointer select-none">
+                                                <input
+                                                    type="checkbox"
+                                                    checked={isChecked}
+                                                    onChange={(e) => {
+                                                        if (e.target.checked) {
+                                                            form.setValue("fragrances", [...currentFragrances, fragrance], { shouldValidate: true });
+                                                        } else {
+                                                            form.setValue("fragrances", currentFragrances.filter((f) => f !== fragrance), { shouldValidate: true });
+                                                        }
+                                                    }}
+                                                    className="h-4 w-4 rounded border-stone-300 text-stone-900 focus:ring-stone-900 cursor-pointer"
+                                                />
+                                                {fragrance}
+                                            </label>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        )}
                     </div>
 
                     {/* Images */}

@@ -26,16 +26,18 @@ import Link from "next/link";
 import api from "@/lib/axios";
 import { toast } from "sonner";
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 
 // The shape of our data
 export type Product = {
-  id: string;
+  id: number;
   title: string;
-  category: "Resin" | "Candles" | "Concrete" | "Gifts";
+  category: "Resin" | "Candles" | "Concrete Decor" | "Gift Hampers";
   price: number;
   stock: number;
   image: string;
   status: "active" | "draft";
+  fragrances?: string[];
 };
 
 export const columns: ColumnDef<Product>[] = [
@@ -106,13 +108,14 @@ export const columns: ColumnDef<Product>[] = [
 function ProductActions({ product }: { product: Product }) {
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const queryClient = useQueryClient();
 
   const deleteProduct = async () => {
     setIsLoading(true);
     try {
       await api.delete(`/products/${product.id}`);
       toast.success("Product deleted successfully");
-      window.location.reload();
+      queryClient.invalidateQueries({ queryKey: ["products"] });
     } catch (e) {
       console.error(e);
       toast.error("Failed to delete product");
@@ -159,7 +162,7 @@ function ProductActions({ product }: { product: Product }) {
         <DropdownMenuContent align="end">
           <DropdownMenuLabel>Actions</DropdownMenuLabel>
           <DropdownMenuItem onClick={() => {
-            navigator.clipboard.writeText(product.id);
+            navigator.clipboard.writeText(product.id.toString());
             toast.success("ID copied to clipboard");
           }}>
             Copy ID

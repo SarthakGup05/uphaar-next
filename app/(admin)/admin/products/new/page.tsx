@@ -44,10 +44,12 @@ export default function AddProductPage() {
             imageUrl: "",
             heroImageUrl: "",
             images: [],
+            fragrances: [],
         },
     });
 
     const isSubmitting = form.formState.isSubmitting;
+    const selectedCategory = form.watch("category");
 
     const onSubmit = async (values: ProductFormValues) => {
         try {
@@ -58,6 +60,7 @@ export default function AddProductPage() {
                     ...values,
                     image: values.imageUrl, // Map for API
                     images: values.images,
+                    fragrances: values.category === "Candles" ? values.fragrances : [],
                 }),
             });
 
@@ -211,6 +214,25 @@ export default function AddProductPage() {
                                         )}
                                     />
                                 </div>
+
+                                <FormField
+                                    control={form.control}
+                                    name="images"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Gallery Images (Optional)</FormLabel>
+                                            <FormControl>
+                                                <MultiImageUpload
+                                                    value={field.value || []}
+                                                    onChange={field.onChange}
+                                                    folder="/products/gallery"
+                                                />
+                                            </FormControl>
+                                            <FormDescription>Additional images for the product gallery. Add as many as you like.</FormDescription>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
                             </div>
                         </div>
 
@@ -242,6 +264,35 @@ export default function AddProductPage() {
                                         </FormItem>
                                     )}
                                 />
+
+                                {selectedCategory === "Candles" && (
+                                    <div className="space-y-3 rounded-lg border border-stone-200 p-4 bg-stone-50/50">
+                                        <FormLabel className="text-sm font-semibold text-stone-900 block">Fragrances (Optional)</FormLabel>
+                                        <div className="grid grid-cols-2 gap-3 pt-1">
+                                            {["Lavender", "Rose", "Coffee", "Sandalwood"].map((fragrance) => {
+                                                const currentFragrances = form.watch("fragrances") || [];
+                                                const isChecked = currentFragrances.includes(fragrance);
+                                                return (
+                                                    <label key={fragrance} className="flex items-center gap-2 text-sm text-stone-700 font-medium cursor-pointer select-none">
+                                                        <input
+                                                            type="checkbox"
+                                                            checked={isChecked}
+                                                            onChange={(e) => {
+                                                                if (e.target.checked) {
+                                                                    form.setValue("fragrances", [...currentFragrances, fragrance], { shouldValidate: true });
+                                                                } else {
+                                                                    form.setValue("fragrances", currentFragrances.filter((f) => f !== fragrance), { shouldValidate: true });
+                                                                }
+                                                            }}
+                                                            className="h-4 w-4 rounded border-stone-300 text-stone-900 focus:ring-stone-900 cursor-pointer"
+                                                        />
+                                                        {fragrance}
+                                                    </label>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+                                )}
 
                                 <div className="grid grid-cols-2 gap-4">
                                     <FormField
