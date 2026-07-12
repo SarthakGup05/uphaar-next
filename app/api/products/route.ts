@@ -14,15 +14,14 @@ export async function GET(request: Request) {
   const category = searchParams.get("category");
 
   try {
-    let query = db.select().from(products).orderBy(desc(products.createdAt));
+    let query = db
+      .select()
+      .from(products)
+      .orderBy(desc(products.createdAt))
+      .$dynamic();
 
     if (category && category !== "All") {
-      // @ts-ignore - Drizzle dynamic query type workaround
-      query = db
-        .select()
-        .from(products)
-        .where(eq(products.category, category))
-        .orderBy(desc(products.createdAt));
+      query = query.where(eq(products.category, category));
     }
 
     const allProducts = await query;
@@ -39,7 +38,7 @@ export async function GET(request: Request) {
 // POST: Create a product (Admin Only)
 export async function POST(request: Request) {
   const session = await getSession();
-  if (!session) {
+  if (!session || session.user?.role !== "admin") {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -59,6 +58,7 @@ export async function POST(request: Request) {
         image: body.image,
         heroImage: body.heroImage,
         images: body.images,
+        fragrances: body.fragrances,
       })
       .returning();
 
