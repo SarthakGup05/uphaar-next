@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Copy, Edit, MoreHorizontal, Trash } from "lucide-react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -32,6 +33,7 @@ interface CellActionProps {
 
 export const CellAction: React.FC<CellActionProps> = ({ data }) => {
     const router = useRouter();
+    const queryClient = useQueryClient();
     const [open, setOpen] = useState(false);
     const [loading, setLoading] = useState(false);
 
@@ -47,7 +49,7 @@ export const CellAction: React.FC<CellActionProps> = ({ data }) => {
             }
 
             toast.success("Workshop deleted.");
-            router.refresh();
+            queryClient.invalidateQueries({ queryKey: ["workshops"] });
         } catch (error) {
             toast.error("Something went wrong.");
         } finally {

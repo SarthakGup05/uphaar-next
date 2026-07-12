@@ -5,6 +5,7 @@ import AboutSection from "@/components/home/AboutSection";
 import { db } from "@/lib/db";
 import { heroSlides } from "@/lib/db/schema";
 import { asc } from "drizzle-orm";
+import { PromoBannerList } from "@/components/PromoBannerList";
 
 export default async function Home() {
   const slides = await db.select().from(heroSlides).orderBy(asc(heroSlides.order));
@@ -21,6 +22,7 @@ export default async function Home() {
   return (
     <main>
       <Hero initialSlides={formattedSlides} />
+      <PromoBannerList />
       <CategoryGrid />
       <FeaturedCollection />
       <AboutSection />

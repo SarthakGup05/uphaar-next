@@ -16,6 +16,7 @@ import {
 import api from "@/lib/axios";
 import { ProductGridSkeleton } from "@/components/skeletons/public-skeletons";
 import { cn } from "@/lib/utils";
+import { PromoBannerList } from "@/components/PromoBannerList";
 
 // Types
 interface Product {
@@ -92,6 +93,8 @@ function ShopContent() {
 
     return (
         <div className="min-h-screen bg-stone-50/50">
+
+            <PromoBannerList />
 
             {/* Editorial Header */}
             <div className="pt-12 pb-6 text-center container mx-auto px-6">
