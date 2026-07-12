@@ -9,13 +9,12 @@ import {
     Package,
     ShoppingCart,
     Users,
-    Settings,
     Menu,
     ChevronLeft,
     ChevronRight,
-    Search,
     Images,
     TicketPercent,
+    Megaphone,
     LogOut
 } from "lucide-react";
 import { logoutAction } from "@/app/(admin)/admin/actions";
@@ -23,7 +22,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-interface SidebarProps extends React.HTMLAttributes<HTMLDivElement> { }
+type SidebarProps = React.HTMLAttributes<HTMLDivElement>;
 
 export function AdminSidebar({ className }: SidebarProps) {
     const [collapsed, setCollapsed] = useState(false);
@@ -61,6 +60,12 @@ export function AdminSidebar({ className }: SidebarProps) {
             active: pathname.startsWith("/admin/coupons"),
         },
         {
+            label: "Promo Banners",
+            icon: Megaphone,
+            href: "/admin/promo-banners",
+            active: pathname.startsWith("/admin/promo-banners"),
+        },
+        {
             label: "Workshops",
             icon: Users, // Recycling Users icon or we can import Calendar if preferred, but sticking to existing imports for simplicity unless Calendar is available
             href: "/admin/workshops",
@@ -69,7 +74,7 @@ export function AdminSidebar({ className }: SidebarProps) {
 
     ];
 
-    const SidebarContent = () => (
+    const renderSidebarContent = () => (
         <div className="space-y-4 py-4">
             <div className={cn("px-3 py-2", collapsed ? "text-center" : "")}>
                 <h2 className={cn("mb-2 px-4 text-lg font-semibold tracking-tight transition-all", collapsed && "hidden")}>
@@ -118,7 +123,7 @@ export function AdminSidebar({ className }: SidebarProps) {
                         </Button>
                     </div>
                     <ScrollArea className="flex-1">
-                        <SidebarContent />
+                        {renderSidebarContent()}
                     </ScrollArea>
                     <div className="p-2 border-t mt-auto">
                         <Button
