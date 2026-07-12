@@ -11,7 +11,7 @@ import api from "@/lib/axios";
 
 // Fetch Function
 const fetchSlides = async (): Promise<HeroSlide[]> => {
-    const { data } = await api.get("/hero");
+    const { data } = await api.get("/hero?all=true");
     return data;
 };
 

@@ -27,6 +27,7 @@ import Link from "next/link";
 import api from "@/lib/axios";
 import { toast } from "sonner";
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 
 // This type definition must match your API response
 export type HeroSlide = {
@@ -102,13 +103,14 @@ export const columns: ColumnDef<HeroSlide>[] = [
 function HeroActions({ slide }: { slide: HeroSlide }) {
     const [open, setOpen] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+    const queryClient = useQueryClient();
 
     const deleteSlide = async () => {
         setIsLoading(true);
         try {
             await api.delete(`/hero/${slide.id}`);
             toast.success("Slide deleted successfully");
-            window.location.reload();
+            queryClient.invalidateQueries({ queryKey: ["hero-slides"] });
         } catch (e) {
             console.error(e);
             toast.error("Failed to delete slide");
