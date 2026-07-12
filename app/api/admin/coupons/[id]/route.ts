@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { coupons, couponProducts } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
+import { getSession } from "@/lib/auth";
 
 // GET: Get single coupon details with associated products
 export async function GET(
@@ -9,6 +10,11 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> } // Params validation for Next.js 15+ needs to be awaited? No, params is a promise in standard definition or direct object depending on version. Wait, in Next 15 params IS A PROMISE sometimes. Safest is to treat it as one if unsure, but standard app router usually passes object. ERROR FIX: In recent Next.js versions params is a Promise.
 ) {
   try {
+    const session = await getSession();
+    if (!session || session.user?.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     const { id } = await params;
     const couponId = parseInt(id);
 
@@ -42,6 +48,11 @@ export async function PUT(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const session = await getSession();
+    if (!session || session.user?.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     const { id } = await params;
     const couponId = parseInt(id);
     const body = await req.json();
@@ -100,6 +111,11 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const session = await getSession();
+    if (!session || session.user?.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     const { id } = await params;
     const couponId = parseInt(id);
 

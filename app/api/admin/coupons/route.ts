@@ -2,10 +2,16 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { coupons, couponProducts, products } from "@/lib/db/schema";
 import { eq, desc } from "drizzle-orm";
+import { getSession } from "@/lib/auth";
 
 // GET: List all coupons
 export async function GET() {
   try {
+    const session = await getSession();
+    if (!session || session.user?.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     const allCoupons = await db.select().from(coupons).orderBy(desc(coupons.createdAt));
     return NextResponse.json(allCoupons);
   } catch (error) {
@@ -17,6 +23,11 @@ export async function GET() {
 // POST: Create a new coupon
 export async function POST(req: Request) {
   try {
+    const session = await getSession();
+    if (!session || session.user?.role !== "admin") {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     const body = await req.json();
     const {
       code,

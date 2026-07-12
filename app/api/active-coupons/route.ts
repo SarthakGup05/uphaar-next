@@ -32,7 +32,15 @@ export async function GET() {
       };
     }));
 
-    return NextResponse.json(result);
+    // 3. Filter out coupons that have reached their usage limit
+    const validCoupons = result.filter((coupon) => {
+      if (coupon.usageLimit !== null && coupon.usageLimit !== undefined) {
+        return (coupon.usedCount || 0) < coupon.usageLimit;
+      }
+      return true;
+    });
+
+    return NextResponse.json(validCoupons);
   } catch (error) {
     console.error("Error fetching active coupons:", error);
     return NextResponse.json({ error: "Failed to fetch coupons" }, { status: 500 });
