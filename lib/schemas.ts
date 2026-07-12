@@ -25,6 +25,7 @@ export const productSchema = z.object({
   imageUrl: z.string().url({ message: "Product image is required" }),
   heroImageUrl: z.string().url().optional().or(z.literal("")),
   images: z.array(z.string().url()).optional(),
+  fragrances: z.array(z.string()).optional(),
 });
 
 export const heroSlideSchema = z.object({
@@ -76,3 +77,23 @@ export const workshopSchema = z.object({
 });
 
 export type WorkshopFormValues = z.infer<typeof workshopSchema>;
+
+export const promoBannerSchema = z.object({
+  title: z
+    .string()
+    .max(100, { message: "Title cannot exceed 100 characters" })
+    .optional()
+    .or(z.literal("")),
+  subtitle: z
+    .string()
+    .max(200, { message: "Subtitle cannot exceed 200 characters" })
+    .optional()
+    .or(z.literal("")),
+  image: z.string().url({ message: "Image is required" }),
+  link: z.string().default("/shop"),
+  isActive: z.boolean().default(true),
+  startDate: z.string().optional().or(z.literal("")),
+  endDate: z.string().optional().or(z.literal("")),
+});
+
+export type PromoBannerFormValues = z.infer<typeof promoBannerSchema>;
