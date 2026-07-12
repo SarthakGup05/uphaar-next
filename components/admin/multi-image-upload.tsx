@@ -1,7 +1,7 @@
 "use client";
 
 import { Image } from "@imagekit/next";
-import { Loader2, X, Image as ImageIcon, Plus } from "lucide-react";
+import { Loader2, X, Plus } from "lucide-react";
 import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { authenticator } from "@/components/provider";
