@@ -24,6 +24,7 @@ import { ArrowLeft, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 // Validation Schema
 const orderFormSchema = z.object({
@@ -51,15 +52,29 @@ export default function NewOrderPage() {
         },
     });
 
-    function onSubmit(values: OrderFormValues) {
+    async function onSubmit(values: OrderFormValues) {
         setIsSubmitting(true);
-        // Simulate API Call
-        console.log("Recording Manual Order:", values);
-        setTimeout(() => {
-            setIsSubmitting(false);
-            alert("Order Recorded Successfully!");
+        try {
+            const response = await fetch("/api/orders", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(values),
+            });
+
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.error || "Failed to record order");
+            }
+
+            toast.success("Order Recorded Successfully!");
             router.push("/admin/orders");
-        }, 1000);
+            router.refresh();
+        } catch (error) {
+            console.error(error);
+            toast.error(error instanceof Error ? error.message : "Something went wrong.");
+        } finally {
+            setIsSubmitting(false);
+        }
     }
 
     return (

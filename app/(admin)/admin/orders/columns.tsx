@@ -26,6 +26,7 @@ import api from "@/lib/axios";
 import { toast } from "sonner";
 import { useState } from "react";
 import Link from "next/link";
+import { useQueryClient } from "@tanstack/react-query";
 
 // ... (Keep Order type and getStatusColor helper exactly the same)
 export type Order = {
@@ -102,12 +103,13 @@ export const columns: ColumnDef<Order>[] = [
 function OrderActions({ order }: { order: Order }) {
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const queryClient = useQueryClient();
 
   const updateStatus = async (status: string) => {
     try {
       await api.patch(`/orders/${order.id.replace("ORD-#", "")}`, { status });
       toast.success(`Order status updated to ${status}`);
-      window.location.reload();
+      queryClient.invalidateQueries({ queryKey: ["orders"] });
     } catch (e) {
       console.error(e);
       toast.error("Failed to update status");
@@ -119,7 +121,7 @@ function OrderActions({ order }: { order: Order }) {
     try {
       await api.delete(`/orders/${order.id.replace("ORD-#", "")}`);
       toast.success("Order deleted successfully");
-      window.location.reload();
+      queryClient.invalidateQueries({ queryKey: ["orders"] });
     } catch (e) {
       console.error(e);
       toast.error("Failed to delete order");
