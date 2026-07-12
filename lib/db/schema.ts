@@ -23,6 +23,7 @@ export const products = pgTable("products", {
   image: text("image").notNull(),
   heroImage: text("hero_image"), // Optional hero/banner image
   images: text("images").array(), // Optional array of additional image URLs
+  fragrances: text("fragrances").array(), // Optional array of fragrances for candles
   createdAt: timestamp("created_at").defaultNow(),
 });
 
@@ -126,5 +127,34 @@ export const workshops = pgTable("workshops", {
   image: text("image").notNull(),
   images: text("images").array(),
   instructor: text("instructor"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const reviews = pgTable("reviews", {
+  id: serial("id").primaryKey(),
+  productId: integer("product_id")
+    .notNull()
+    .references(() => products.id, { onDelete: "cascade" }),
+  rating: integer("rating").notNull(),
+  title: text("title"),
+  comment: text("comment").notNull(),
+  customerName: text("customer_name").notNull(),
+  customerEmail: text("customer_email").notNull(),
+  customerPhone: text("customer_phone"),
+  location: text("location"),
+  isVerified: boolean("is_verified").notNull().default(false),
+  helpfulCount: integer("helpful_count").notNull().default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const promoBanners = pgTable("promo_banners", {
+  id: serial("id").primaryKey(),
+  title: text("title"),
+  subtitle: text("subtitle"),
+  image: text("image").notNull(),
+  link: text("link").default("/shop"),
+  isActive: boolean("is_active").default(true),
+  startDate: timestamp("start_date"),
+  endDate: timestamp("end_date"),
   createdAt: timestamp("created_at").defaultNow(),
 });
