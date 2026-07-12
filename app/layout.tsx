@@ -71,9 +71,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${cormorant.variable} ${plusJakarta.variable} bg-background text-text antialiased overflow-x-hidden`}
+        suppressHydrationWarning
       >
         <noscript>
           <iframe
