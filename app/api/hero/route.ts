@@ -9,13 +9,21 @@ import { getSession } from "@/lib/auth";
  * Public: Fetches all active slides ordered by 'order' field.
  */
 export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const all = searchParams.get("all") === "true";
+
   try {
-    const slides = await db
+    let query = db
       .select()
       .from(heroSlides)
-      .where(eq(heroSlides.isActive, true))
-      .orderBy(asc(heroSlides.order));
-    
+      .orderBy(asc(heroSlides.order))
+      .$dynamic();
+
+    if (!all) {
+      query = query.where(eq(heroSlides.isActive, true));
+    }
+
+    const slides = await query;
     return NextResponse.json(slides);
   } catch (error) {
     console.error("Fetch Slides Error:", error);
@@ -29,7 +37,7 @@ export async function GET(request: Request) {
  */
 export async function POST(request: Request) {
   const session = await getSession();
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!session || session.user?.role !== "admin") return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
     const body = await request.json();
