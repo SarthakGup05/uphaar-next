@@ -103,7 +103,7 @@ function ShopContent() {
                     animate={{ opacity: 1, y: 0 }}
                     className="space-y-4"
                 >
-                    <span className="text-xs font-bold tracking-[0.2em] text-stone-400 uppercase">
+                    <span className="text-2xl text-stone-400 font-cursive">
                         Curated Collections
                     </span>
                     <h1 className="font-serif text-4xl md:text-6xl text-stone-900 tracking-tight">

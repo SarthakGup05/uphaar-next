@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans, Great_Vibes } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/provider";
 import { Toaster } from "@/components/ui/sonner";
@@ -17,6 +17,13 @@ const plusJakarta = Plus_Jakarta_Sans({
   weight: ["300", "400", "500", "600", "700"],
   subsets: ["latin"],
   variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
+const greatVibes = Great_Vibes({
+  weight: ["400"],
+  subsets: ["latin"],
+  variable: "--font-great-vibes",
   display: "swap",
 });
 
@@ -73,7 +80,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${cormorant.variable} ${plusJakarta.variable} bg-background text-text antialiased overflow-x-hidden`}
+        className={`${cormorant.variable} ${plusJakarta.variable} ${greatVibes.variable} bg-background text-text antialiased overflow-x-hidden`}
         suppressHydrationWarning
       >
         <noscript>

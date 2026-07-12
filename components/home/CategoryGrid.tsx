@@ -185,11 +185,11 @@ export default function CategoryGrid() {
         
         {/* Section Header */}
         <div className="mb-14 md:mb-20 text-center max-w-2xl mx-auto">
-          <span className="text-[#5F6F52] text-xs font-bold uppercase tracking-widest">Our Collections</span>
+          <span className="text-[#5F6F52] text-2xl font-cursive">Our Collections</span>
           <h2 className="font-serif text-4xl sm:text-5xl font-bold text-stone-900 mt-2 tracking-tight">
             Sculptural Objects
           </h2>
-          <p className="mt-3 text-base md:text-lg text-stone-500 italic max-w-lg mx-auto">
+          <p className="mt-3 text-lg md:text-xl text-stone-500 font-cursive max-w-lg mx-auto">
             Thoughtfully designed handcrafted pieces to elevate modern interiors.
           </p>
         </div>

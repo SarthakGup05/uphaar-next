@@ -103,14 +103,14 @@ export default function AboutSection() {
               {/* Tag / Subtitle */}
               <motion.div variants={slideUp} className="flex items-center gap-2">
                 <span className="h-px w-8 bg-[#5F6F52]" />
-                <span className="text-xs uppercase tracking-widest text-[#5F6F52] font-bold">The Art of Gifting</span>
+                <span className="text-2xl text-[#5F6F52] font-cursive">The Art of Gifting</span>
               </motion.div>
 
               {/* Main Headline */}
               <motion.div variants={slideUp}>
                 <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 leading-tight tracking-tight">
                   Artisanal Details <br />
-                  <span className="text-stone-500 font-normal italic">For Modern Homes</span>
+                  <span className="text-stone-500 font-normal font-cursive text-3xl sm:text-4xl block mt-1">for modern homes</span>
                 </h2>
               </motion.div>
 

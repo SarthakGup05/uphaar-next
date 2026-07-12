@@ -43,7 +43,7 @@ export default function FeaturedCollection() {
     <section className="bg-secondary/5 py-12 md:py-16">
       <div className="container mx-auto px-4">
         <div className="flex flex-col items-center text-center mb-8 md:mb-10">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#A98467] mb-2 block">Handpicked Favorites</span>
+          <span className="text-2xl text-[#A98467] mb-2 block font-cursive">Handpicked Favorites</span>
           <h2 className="font-serif text-3xl font-bold md:text-4xl text-stone-900 tracking-tight">Weekly Best Sellers</h2>
           <div className="h-[2px] w-12 bg-[#5F6F52] mt-4 rounded-full" />
         </div>

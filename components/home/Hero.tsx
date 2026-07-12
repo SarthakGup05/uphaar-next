@@ -143,9 +143,9 @@ export default function Hero({ initialSlides = [] }: { initialSlides?: Slide[] }
               >
                 <m.p
                   variants={textVariants}
-                  className="text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] text-[#D4AF37] mb-4 md:mb-6"
+                  className="text-2xl md:text-3xl font-cursive text-[#D4AF37] mb-4 md:mb-6"
                 >
-                  HANDCRAFTED ART & DECOR • EST. 2024
+                  Handcrafted Art & Decor • Est. 2024
                 </m.p>
 
                 <m.h1

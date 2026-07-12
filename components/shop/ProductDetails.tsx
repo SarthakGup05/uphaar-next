@@ -1061,7 +1061,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
           {/* Left Column: Rating Breakdown Dashboard */}
           <div className="space-y-6 lg:sticky lg:top-24">
             <div className="space-y-1.5 text-center lg:text-left">
-              <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#A98467] block">Customer Feedback</span>
+              <span className="text-2xl text-[#A98467] font-cursive block mb-1">Customer Feedback</span>
               <h2 className="text-2xl font-serif font-bold text-stone-900 leading-tight">Reviews & Ratings</h2>
             </div>
 
@@ -1319,7 +1319,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
       {/* Related Products Section ("Things You Might Like") */}
       <div className="container mx-auto px-4 py-12 border-t border-stone-200/40 mt-8 mb-16 relative z-10">
         <div className="space-y-2 mb-8 text-center sm:text-left">
-          <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#A98467] block">Curated Recommendations</span>
+          <span className="text-2xl text-[#A98467] font-cursive block mb-1">Curated Recommendations</span>
           <h2 className="text-2xl md:text-3xl font-bold font-serif text-stone-900 leading-tight tracking-wide">
             Things You Might Like
           </h2>
