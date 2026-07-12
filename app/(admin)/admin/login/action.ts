@@ -28,6 +28,11 @@ export async function loginAction(prevState: any, formData: FormData) {
     return { error: "Invalid credentials." };
   }
 
+  // 3. Verify Admin Role
+  if (user.role !== "admin") {
+    return { error: "Access denied. Admin role required." };
+  }
+
   // 3. Create Session & Redirect
   await login({
     id: user.id,

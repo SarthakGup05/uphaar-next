@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import { loginAction } from "./action";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,7 +20,7 @@ function SubmitButton() {
 }
 
 export default function LoginPage() {
-  const [state, action] = useFormState(loginAction, null);
+  const [state, action] = useActionState(loginAction, null);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-stone-50 px-4">

@@ -17,12 +17,14 @@ export async function middleware(request: NextRequest) {
   const session = cookie ? await decrypt(cookie).catch(() => null) : null;
 
   // 3. Logic: Protect Admin Routes
-  if (isProtectedRoute && !isLoginPage && !session) {
-    return NextResponse.redirect(new URL("/admin/login", request.url));
+  if (isProtectedRoute && !isLoginPage) {
+    if (!session || session.user?.role !== "admin") {
+      return NextResponse.redirect(new URL("/admin/login", request.url));
+    }
   }
 
   // 4. Logic: Redirect logged-in users away from Login page
-  if (isLoginPage && session) {
+  if (isLoginPage && session && session.user?.role === "admin") {
     return NextResponse.redirect(new URL("/admin", request.url));
   }
 
