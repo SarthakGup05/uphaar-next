@@ -10,7 +10,7 @@ import { getSession } from "@/lib/auth";
  */
 export async function GET(request: Request) {
   const session = await getSession();
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!session || session.user?.role !== "admin") return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
     const allOrders = await db.select().from(orders).orderBy(desc(orders.createdAt));
@@ -24,7 +24,7 @@ export async function GET(request: Request) {
 // POST: Create a new manual order (Admin Only)
 export async function POST(request: Request) {
   const session = await getSession();
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!session || session.user?.role !== "admin") return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   try {
     const body = await request.json();
