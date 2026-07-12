@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Loader2, TicketPercent, Trash2, Pencil } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -89,12 +89,13 @@ const columns: ColumnDef<Coupon>[] = [
 
 function CouponActions({ coupon }: { coupon: Coupon }) {
     const [open, setOpen] = useState(false);
+    const queryClient = useQueryClient();
 
     const deleteCoupon = async () => {
         try {
             await api.delete(`/admin/coupons/${coupon.id}`);
             toast.success("Coupon deleted");
-            window.location.reload();
+            queryClient.invalidateQueries({ queryKey: ["coupons"] });
         } catch (e) {
             toast.error("Failed to delete");
         }
