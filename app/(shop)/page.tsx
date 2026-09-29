@@ -7,6 +7,9 @@ import { heroSlides } from "@/lib/db/schema";
 import { asc } from "drizzle-orm";
 import { PromoBannerList } from "@/components/PromoBannerList";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export default async function Home() {
   const slides = await db.select().from(heroSlides).orderBy(asc(heroSlides.order));
 
