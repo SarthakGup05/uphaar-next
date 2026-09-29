@@ -12,6 +12,7 @@ import { useCartStore } from "@/lib/store/cart-store";
 import api from "@/lib/axios";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { TierDiscountProgress } from "@/components/cart/TierDiscountProgress";
 
 export function CartSheet({ className }: { className?: string }) {
   // Access state and actions from the store
@@ -30,33 +31,28 @@ export function CartSheet({ className }: { className?: string }) {
       <Button variant="ghost" size="icon" className={cn("relative hover:text-primary", className)}>
         <ShoppingBag className="h-5 w-5" />
       </Button>
-    )
+    );
   }
-
-
 
   const cartTotal = total();
   const cartSubtotal = subtotal();
   const itemCount = totalItems();
 
-  const handleApplyCoupon = async () => {
-    if (!couponCode.trim()) return;
+  const applySpecificCode = async (codeToApply: string) => {
+    if (!codeToApply.trim()) return;
     setValidatingCoupon(true);
     try {
       const { data } = await api.post("/coupons/validate", {
-        code: couponCode,
+        code: codeToApply,
         cartItems: items,
-        cartTotal: cartSubtotal
+        cartTotal: cartSubtotal,
       });
 
       if (data.valid) {
         applyCoupon({
           code: data.code,
           discountAmount: data.discountAmount,
-          discountType: "FIXED" // The API returns calculated amount, so we treat it as fixed reduction for display simplicity or store what API gives. 
-          // Actually store expects type. API doesn't return type in my previous code? 
-          // Wait, I implemented validate route to return `code`, `discountAmount`. I should probably return type too if needed or just handle amount. 
-          // Cart store definition says type is needed. I'll pass "FIXED" since `discountAmount` IS the fixed value to subtract.
+          discountType: "FIXED",
         });
         toast.success(data.message);
         setCouponCode("");
@@ -69,6 +65,8 @@ export function CartSheet({ className }: { className?: string }) {
       setValidatingCoupon(false);
     }
   };
+
+  const handleApplyCoupon = () => applySpecificCode(couponCode);
 
   const handeRemoveCouponAction = () => {
     removeCoupon();
@@ -125,6 +123,14 @@ export function CartSheet({ className }: { className?: string }) {
         ) : (
           // FILLED STATE
           <>
+            <div className="pr-4 mb-3">
+              <TierDiscountProgress
+                subtotal={cartSubtotal}
+                onApplyCode={applySpecificCode}
+                appliedCode={coupon?.code}
+                compact
+              />
+            </div>
             <ScrollArea className="flex-1 pr-4">
               <div className="flex flex-col gap-6">
                 {items.map((item) => (

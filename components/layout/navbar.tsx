@@ -71,14 +71,22 @@ export default function Navbar() {
                 isHome ? "bg-white/5 border-white/5 text-white" : "bg-stone-900 border-stone-800 text-white"
               )}
             >
-              <div className="container mx-auto flex items-center justify-center h-7 md:h-8">
-                <motion.p
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="text-[10px] md:text-[11px] font-medium tracking-[0.2em] uppercase"
+              <div className="container mx-auto flex items-center justify-center h-7 md:h-8 px-4 text-center">
+                <Link
+                  href="/shop"
+                  className="hover:opacity-90 transition-opacity flex items-center gap-1.5 md:gap-2"
                 >
-                  Free Shipping on Orders Above ₹1,999
-                </motion.p>
+                  <motion.p
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-[10px] md:text-[11px] font-medium tracking-[0.15em] uppercase flex items-center gap-1.5 md:gap-2"
+                  >
+                    <span className="text-[#FACC15]">✨</span>
+                    <span>2nd Anniversary Special: Up to 20% OFF with code ANNIV20</span>
+                    <span className="hidden sm:inline opacity-70">• Free Shipping over ₹1,999</span>
+                    <span className="underline underline-offset-2 ml-1 text-xs">Shop Now &rarr;</span>
+                  </motion.p>
+                </Link>
               </div>
             </motion.div>
           )}
@@ -177,7 +185,7 @@ export default function Navbar() {
                 onClick={() => setIsSearchOpen(!isSearchOpen)}
                 className={cn(
                   "transition-colors",
-                  isHome && !isScrolled ? "text-white hover:text-white/85" : "text-stone-800 hover:text-stone-505"
+                  isHome && !isScrolled ? "text-white hover:text-white/85" : "text-stone-800 hover:text-stone-500"
                 )}
               >
                 <Search strokeWidth={1.5} className="w-5 h-5" />
@@ -186,7 +194,7 @@ export default function Navbar() {
               <CartSheet
                 className={cn(
                   "transition-colors",
-                  isHome && !isScrolled ? "text-white hover:text-white/85 hover:bg-transparent" : "text-stone-850 hover:text-stone-500 hover:bg-transparent"
+                  isHome && !isScrolled ? "text-white hover:text-white/85 hover:bg-transparent" : "text-stone-800 hover:text-stone-500 hover:bg-transparent"
                 )}
               />
 
@@ -250,11 +258,36 @@ function NavLink({ href, children, isDark }: { href: string; children: React.Rea
 }
 
 function MobileMenu({ isDark }: { isDark?: boolean }) {
+  const [isMounted, setIsMounted] = useState(false);
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!isMounted) {
+    return (
+      <Button variant="ghost" size="icon" className="-ml-2 hover:bg-transparent">
+        <Menu
+          strokeWidth={1.5}
+          className={cn(
+            "h-6 w-6 transition-colors duration-300",
+            isDark ? "text-white hover:text-white/80" : "text-stone-800 hover:text-stone-500"
+          )}
+        />
+      </Button>
+    );
+  }
+
   return (
     <Sheet>
       <SheetTrigger asChild>
         <Button variant="ghost" size="icon" className="-ml-2 hover:bg-transparent">
-          <Menu strokeWidth={1.5} className={cn("h-6 w-6 transition-colors duration-300", isDark ? "text-white hover:text-white/80" : "text-stone-800 hover:text-stone-505")} />
+          <Menu
+            strokeWidth={1.5}
+            className={cn(
+              "h-6 w-6 transition-colors duration-300",
+              isDark ? "text-white hover:text-white/80" : "text-stone-800 hover:text-stone-500"
+            )}
+          />
         </Button>
       </SheetTrigger>
       <SheetContent side="left" className="w-[300px] border-r-stone-100 bg-white/95 backdrop-blur-sm p-0 flex flex-col">

@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import api from "@/lib/axios";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { TierDiscountProgress } from "@/components/cart/TierDiscountProgress";
 
 // Helper to determine product type badge
 const getItemBadge = (title: string) => {
@@ -39,12 +40,12 @@ export default function CartPage() {
     const cartSubtotal = subtotal();
     const itemCount = totalItems();
 
-    const handleApplyCoupon = async () => {
-        if (!couponCode.trim()) return;
+    const applySpecificCode = async (codeToApply: string) => {
+        if (!codeToApply.trim()) return;
         setValidatingCoupon(true);
         try {
             const { data } = await api.post("/coupons/validate", {
-                code: couponCode,
+                code: codeToApply,
                 cartItems: items,
                 cartTotal: cartSubtotal
             });
@@ -66,6 +67,8 @@ export default function CartPage() {
             setValidatingCoupon(false);
         }
     };
+
+    const handleApplyCoupon = () => applySpecificCode(couponCode);
 
     const handleRemoveCouponAction = () => {
         removeCoupon();
@@ -228,6 +231,12 @@ export default function CartPage() {
 
                     {/* Order Summary */}
                     <div className="lg:sticky lg:top-24 h-fit space-y-6">
+                        <TierDiscountProgress
+                            subtotal={cartSubtotal}
+                            onApplyCode={applySpecificCode}
+                            appliedCode={coupon?.code}
+                        />
+
                         <div className="relative overflow-hidden bg-white/60 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-white/70 border-stone-200/30 shadow-[0_12px_40px_rgba(0,0,0,0.025)]">
                             {/* Liquid Glass Highlight Overlay */}
                             <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/30 pointer-events-none" />
