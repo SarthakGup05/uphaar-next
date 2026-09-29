@@ -53,6 +53,13 @@ export default function Hero({ initialSlides = [] }: { initialSlides?: Slide[] }
   const [loading, setLoading] = useState(false);
   const [[page, direction], setPage] = useState([0, 0]);
 
+  // Sync internal state immediately if initialSlides prop updates from SSR/revalidation
+  useEffect(() => {
+    setSlides(initialSlides);
+    // Reset page to 0 if slides changed to avoid out of bounds
+    setPage([0, 0]);
+  }, [initialSlides]);
+
   const slideIndex = slides.length > 0 ? Math.abs(page % slides.length) : 0;
   const currentSlide = slides[slideIndex];
 
@@ -143,9 +150,11 @@ export default function Hero({ initialSlides = [] }: { initialSlides?: Slide[] }
               >
                 <m.p
                   variants={textVariants}
-                  className="text-2xl md:text-3xl font-cursive text-[#D4AF37] mb-4 md:mb-6"
+                  className="text-2xl md:text-3xl font-cursive text-[#D4AF37] mb-4 md:mb-6 drop-shadow-md"
                 >
-                  Handcrafted Art & Decor • Est. 2024
+                  {currentSlide.title.toLowerCase().includes("anniversary")
+                    ? "✨ Celebrating 2 Years of Handcrafted Love ✨"
+                    : "Handcrafted Art & Decor • Est. 2024"}
                 </m.p>
 
                 <m.h1
@@ -157,10 +166,19 @@ export default function Hero({ initialSlides = [] }: { initialSlides?: Slide[] }
 
                 <m.p
                   variants={textVariants}
-                  className="mb-8 md:mb-10 text-sm sm:text-base md:text-lg font-light leading-relaxed text-white/80 mx-auto max-w-lg md:max-w-xl tracking-wide"
+                  className="mb-6 md:mb-8 text-sm sm:text-base md:text-lg font-light leading-relaxed text-white/90 mx-auto max-w-lg md:max-w-xl tracking-wide drop-shadow-md"
                 >
                   {currentSlide.subtitle}
                 </m.p>
+
+                {currentSlide.title.toLowerCase().includes("anniversary") && (
+                  <m.div
+                    variants={textVariants}
+                    className="mb-8 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-medium tracking-wide shadow-lg"
+                  >
+                    <span>🎁 Use Code: <strong className="font-mono text-[#FACC15]">ANNIV20</strong> for up to 20% OFF</span>
+                  </m.div>
+                )}
 
                 <m.div
                   variants={textVariants}

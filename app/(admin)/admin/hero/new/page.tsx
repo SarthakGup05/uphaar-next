@@ -21,9 +21,11 @@ import { ImageUpload } from "@/components/admin/image-upload";
 import { toast } from "sonner";
 import { Switch } from "@/components/ui/switch";
 import { heroSlideSchema, type HeroSlideFormValues } from "@/lib/schemas";
+import { useQueryClient } from "@tanstack/react-query";
 
 export default function NewSlidePage() {
     const router = useRouter();
+    const queryClient = useQueryClient();
 
     const form = useForm<HeroSlideFormValues>({
         resolver: zodResolver(heroSlideSchema) as any,
@@ -55,6 +57,7 @@ export default function NewSlidePage() {
             }
 
             toast.success("Slide created successfully");
+            await queryClient.invalidateQueries({ queryKey: ["hero-slides"] });
             router.refresh();
             router.push("/admin/hero");
         } catch (error) {

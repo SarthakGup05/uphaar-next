@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { heroSlides } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { getSession } from "@/lib/auth";
+
+export const dynamic = "force-dynamic";
 
 /**
  * GET /api/hero/[id]
@@ -59,6 +62,9 @@ export async function PUT(
       .where(eq(heroSlides.id, Number(id)))
       .returning();
 
+    revalidatePath("/");
+    revalidatePath("/admin/hero");
+
     return NextResponse.json(updatedSlide);
   } catch (error) {
     console.error("Update Slide Error:", error);
@@ -81,6 +87,9 @@ export async function DELETE(
     const { id } = await params;
 
     await db.delete(heroSlides).where(eq(heroSlides.id, Number(id)));
+
+    revalidatePath("/");
+    revalidatePath("/admin/hero");
 
     return NextResponse.json({ message: "Slide deleted successfully" });
   } catch (error) {

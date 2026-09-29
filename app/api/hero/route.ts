@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { heroSlides } from "@/lib/db/schema";
 import { asc, eq } from "drizzle-orm";
 import { getSession } from "@/lib/auth";
+
+export const dynamic = "force-dynamic";
 
 /**
  * GET /api/hero
@@ -54,6 +57,9 @@ export async function POST(request: Request) {
         isActive: body.isActive !== undefined ? body.isActive : true,
       })
       .returning();
+
+    revalidatePath("/");
+    revalidatePath("/admin/hero");
 
     return NextResponse.json(newSlide, { status: 201 });
   } catch (error) {

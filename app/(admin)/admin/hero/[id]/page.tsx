@@ -14,7 +14,7 @@ import { ImageUpload } from "@/components/admin/image-upload";
 import { toast } from "sonner";
 import { Switch } from "@/components/ui/switch";
 import { AdminFormSkeleton } from "@/components/skeletons/admin-skeletons";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 interface PageProps {
     params: Promise<{ id: string }>;
@@ -23,6 +23,7 @@ interface PageProps {
 export default function EditHeroPage({ params }: PageProps) {
     const { id } = use(params);
     const router = useRouter();
+    const queryClient = useQueryClient();
     const { formData, isLoading, isUploading, setField, setFormData, setLoading, resetForm } = useHeroStore();
 
     // Fetch slide data
@@ -75,6 +76,8 @@ export default function EditHeroPage({ params }: PageProps) {
             }
 
             toast.success("Slide updated successfully");
+            await queryClient.invalidateQueries({ queryKey: ["hero-slides"] });
+            await queryClient.invalidateQueries({ queryKey: ["hero-slide", id] });
             router.refresh();
             router.push("/admin/hero");
         } catch (error) {

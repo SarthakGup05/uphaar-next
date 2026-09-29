@@ -25,15 +25,19 @@ export default function imageKitLoader({
 
   // Check if the image source is hosted on ImageKit
   if (src.startsWith(cleanEndpoint)) {
-    // If it's already an absolute URL matching our endpoint, inject the transformation
-    // Example: https://ik.imagekit.io/uphaar/file.jpg -> https://ik.imagekit.io/uphaar/tr:w-300,q-75/file.jpg
     const parts = src.split(cleanEndpoint);
-    // parts[1] is everything after the endpoint (e.g., "/file.jpg")
-    // We construct: endpoint + /tr:params + path
     return `${cleanEndpoint}/tr:${paramsString}${parts[1]}`;
   }
 
-  // If it's a relative path or doesn't match our endpoint, return original
-  // (or you could force it to go through ImageKit if you wanted to proxy everything)
-  return src;
+  // Handle Unsplash images by dynamically replacing or appending width
+  if (src.includes("images.unsplash.com")) {
+    const url = new URL(src);
+    url.searchParams.set("w", width.toString());
+    url.searchParams.set("q", (quality || 80).toString());
+    return url.toString();
+  }
+
+  // Ensure root-relative paths for local assets
+  const cleanSrc = src.startsWith("http") || src.startsWith("/") ? src : `/${src}`;
+  return cleanSrc;
 }
