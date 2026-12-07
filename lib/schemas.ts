@@ -1,5 +1,15 @@
 import { z } from "zod";
 
+export const PRODUCT_CATEGORIES = [
+  "Resin",
+  "Candles",
+  "Concrete Decor",
+  "Gift Hampers",
+  "DIY",
+] as const;
+
+export type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
+
 export const productSchema = z.object({
   title: z
     .string()
@@ -19,7 +29,7 @@ export const productSchema = z.object({
     .number()
     .int()
     .nonnegative({ message: "Stock must be a non-negative integer" }),
-  category: z.enum(["Resin", "Candles", "Concrete Decor", "Gift Hampers"], {
+  category: z.enum(PRODUCT_CATEGORIES, {
     message: "Please select a valid category",
   }),
   imageUrl: z.string().url({ message: "Product image is required" }),

@@ -23,7 +23,7 @@ import { MultiImageUpload } from "@/components/admin/multi-image-upload";
 import { toast } from "sonner";
 import { AdminFormSkeleton } from "@/components/skeletons/admin-skeletons";
 import { useQuery } from "@tanstack/react-query";
-import { productSchema, type ProductFormValues } from "@/lib/schemas";
+import { productSchema, PRODUCT_CATEGORIES, type ProductFormValues } from "@/lib/schemas";
 
 interface PageProps {
     params: Promise<{ id: string }>;
@@ -252,10 +252,11 @@ export default function EditProductPage({ params }: PageProps) {
                                             </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
-                                            <SelectItem value="Resin">Resin</SelectItem>
-                                            <SelectItem value="Candles">Candles</SelectItem>
-                                            <SelectItem value="Concrete Decor">Concrete Decor</SelectItem>
-                                            <SelectItem value="Gift Hampers">Gift Hampers</SelectItem>
+                                            {PRODUCT_CATEGORIES.map((category) => (
+                                                <SelectItem key={category} value={category}>
+                                                    {category}
+                                                </SelectItem>
+                                            ))}
                                         </SelectContent>
                                     </Select>
                                     <FormMessage />

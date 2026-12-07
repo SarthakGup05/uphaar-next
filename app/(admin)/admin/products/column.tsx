@@ -27,12 +27,13 @@ import api from "@/lib/axios";
 import { toast } from "sonner";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
+import type { ProductCategory } from "@/lib/schemas";
 
 // The shape of our data
 export type Product = {
   id: number;
   title: string;
-  category: "Resin" | "Candles" | "Concrete Decor" | "Gift Hampers";
+  category: ProductCategory;
   price: number;
   stock: number;
   image: string;
