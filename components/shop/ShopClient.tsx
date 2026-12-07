@@ -3,7 +3,7 @@
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { SlidersHorizontal, ChevronDown, Check } from "lucide-react";
+import { SlidersHorizontal, ChevronDown, Check, Search, X } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,6 +17,7 @@ import api from "@/lib/axios";
 import { ProductGridSkeleton } from "@/components/skeletons/public-skeletons";
 import { cn } from "@/lib/utils";
 import { PromoBannerList } from "@/components/PromoBannerList";
+import { PRODUCT_CATEGORIES } from "@/lib/schemas";
 
 // Types
 interface Product {
@@ -28,7 +29,18 @@ interface Product {
     image: string;
 }
 
-const CATEGORIES = ["All", "Resin", "Candles", "Concrete Decor", "Gift Hampers"];
+const CATEGORIES = ["All", ...PRODUCT_CATEGORIES] as const;
+
+function resolveCategoryParam(param: string | null): string {
+    if (!param) return "All";
+    const norm = param.toLowerCase().trim();
+    const exact = CATEGORIES.find((c) => c.toLowerCase() === norm);
+    if (exact) return exact;
+    if (norm.includes("concrete")) return "Concrete Decor";
+    if (norm.includes("gift") || norm.includes("hamper")) return "Gift Hampers";
+    if (norm.includes("diy")) return "DIY";
+    return "All";
+}
 
 // --- 1. Main Logic Component ---
 function ShopContent() {
@@ -41,17 +53,15 @@ function ShopContent() {
     const [error, setError] = useState("");
 
     // Filter & Sort State
-    const initialCategory = searchParams.get("category");
-    const matchedCategory = CATEGORIES.find(c => c.toLowerCase() === initialCategory?.toLowerCase()) || "All";
+    const initialCategory = resolveCategoryParam(searchParams.get("category"));
+    const searchQuery = searchParams.get("q")?.trim() || "";
 
-    const [activeCategory, setActiveCategory] = useState(matchedCategory);
+    const [activeCategory, setActiveCategory] = useState(initialCategory);
     const [sortOrder, setSortOrder] = useState("newest");
 
     // Sync URL -> State
     useEffect(() => {
-        const categoryFromUrl = searchParams.get("category");
-        const match = CATEGORIES.find(c => c.toLowerCase() === categoryFromUrl?.toLowerCase());
-        setActiveCategory(match || "All");
+        setActiveCategory(resolveCategoryParam(searchParams.get("category")));
     }, [searchParams]);
 
     // Data Fetching
@@ -61,7 +71,7 @@ function ShopContent() {
             try {
                 const response = await api.get("/products");
                 setProducts(response.data);
-            } catch (err: any) {
+            } catch (err: unknown) {
                 console.error("Failed to fetch products:", err);
                 setError("Unable to load the collection.");
             } finally {
@@ -74,6 +84,14 @@ function ShopContent() {
     // Filtering Logic
     const filteredProducts = products
         .filter((product) => activeCategory === "All" || product.category === activeCategory)
+        .filter((product) => {
+            if (!searchQuery) return true;
+            const q = searchQuery.toLowerCase();
+            return (
+                product.title.toLowerCase().includes(q) ||
+                product.category.toLowerCase().includes(q)
+            );
+        })
         .sort((a, b) => {
             const priceA = Number(a.price);
             const priceB = Number(b.price);
@@ -84,35 +102,57 @@ function ShopContent() {
 
     const handleCategoryChange = (cat: string) => {
         setActiveCategory(cat);
-        if (cat === "All") router.push("/shop");
-        else router.push(`/shop?category=${encodeURIComponent(cat.toLowerCase())}`);
+        const params = new URLSearchParams(searchParams.toString());
+        if (cat === "All") {
+            params.delete("category");
+        } else {
+            params.set("category", cat.toLowerCase());
+        }
+        const qs = params.toString();
+        router.push(qs ? `/shop?${qs}` : "/shop");
+    };
+
+    const clearSearch = () => {
+        const params = new URLSearchParams(searchParams.toString());
+        params.delete("q");
+        const qs = params.toString();
+        router.push(qs ? `/shop?${qs}` : "/shop");
     };
 
     if (loading) return <ShopLoadingSkeleton />;
     if (error) return <ErrorState message={error} retry={() => window.location.reload()} />;
 
     return (
-        <div className="min-h-screen bg-stone-50/50">
+        <div className="min-h-screen bg-[#FAF8F5]">
 
             <PromoBannerList />
 
             {/* Editorial Header */}
-            <div className="pt-12 pb-6 text-center container mx-auto px-6">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="space-y-4"
-                >
-                    <span className="text-2xl text-stone-400 font-cursive">
-                        Curated Collections
-                    </span>
-                    <h1 className="font-serif text-4xl md:text-6xl text-stone-900 tracking-tight">
+            <div className="pt-12 pb-8 text-center container mx-auto px-6">
+                <div className="space-y-3">
+                    <p className="text-sm text-stone-500">
+                        Curated collections
+                    </p>
+                    <h1 className="font-serif text-4xl md:text-5xl font-medium text-stone-900 tracking-tight">
                         {activeCategory === "All" ? "The Atelier" : activeCategory}
                     </h1>
-                    <p className="text-stone-500 font-light max-w-md mx-auto">
-                        Explore {filteredProducts.length} unique handcrafted pieces designed to elevate your space.
+                    <p className="text-stone-600 text-sm md:text-base max-w-md mx-auto">
+                        {searchQuery
+                            ? `${filteredProducts.length} ${filteredProducts.length === 1 ? "result" : "results"} for "${searchQuery}"`
+                            : `${filteredProducts.length} handcrafted ${filteredProducts.length === 1 ? "piece" : "pieces"} made in small batches`}
                     </p>
-                </motion.div>
+                    {searchQuery && (
+                        <button
+                            type="button"
+                            onClick={clearSearch}
+                            className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-600 hover:text-stone-900 border border-stone-200 bg-white px-3 py-1.5 rounded-lg transition-colors"
+                        >
+                            <Search className="w-3.5 h-3.5" />
+                            <span>Clear search</span>
+                            <X className="w-3.5 h-3.5" />
+                        </button>
+                    )}
+                </div>
             </div>
 
             {/* Sticky Filter Bar */}
@@ -200,7 +240,7 @@ function ShopContent() {
                         </div>
                         <h3 className="font-serif text-2xl text-stone-900 mb-2">Collection Empty</h3>
                         <p className="text-stone-500 max-w-xs mx-auto mb-6">
-                            We couldn't find any items in this category right now.
+                            We couldn&apos;t find any items in this category right now.
                         </p>
                         <Button
                             onClick={() => handleCategoryChange("All")}

@@ -1,14 +1,13 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Plus, Heart, Star, StarHalf } from "lucide-react";
+import { Plus, Check, Star, StarHalf } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/lib/store/cart-store";
 import { useActiveCoupons, getBestCouponForProduct } from "@/lib/hooks/use-coupons";
 import imageKitLoader from "@/lib/imagekit-loader";
-import { cn } from "@/lib/utils";
 
 interface ProductProps {
   title: string;
@@ -20,42 +19,39 @@ interface ProductProps {
   rating?: number;
 }
 
-// Helper component for Star Rating
 const StarRating = ({ rating = 4.2 }: { rating?: number }) => {
   const fullStars = Math.floor(rating);
   const hasHalfStar = rating % 1 >= 0.5;
 
   return (
-    <div className="flex items-center gap-0.5">
+    <div className="flex items-center gap-0.5 tabular-nums">
       {[...Array(5)].map((_, i) => {
         if (i < fullStars) {
-          return <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />;
+          return <Star key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />;
         }
         if (i === fullStars && hasHalfStar) {
-          return <StarHalf key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />;
+          return <StarHalf key={i} className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />;
         }
         return <Star key={i} className="w-3.5 h-3.5 text-stone-200 fill-stone-100" />;
       })}
-      <span className="text-[11px] text-stone-500 font-medium ml-1.5 pt-0.5">
-        ({rating})
-      </span>
+      <span className="text-xs text-stone-500 ml-1">({rating.toFixed(1)})</span>
     </div>
   );
 };
 
-export default function ProductCard({ 
-  title, 
-  category, 
-  price, 
-  image, 
-  slug, 
-  id, 
-  rating = 4.2 
+export default function ProductCard({
+  title,
+  category,
+  price,
+  image,
+  slug,
+  id,
+  rating = 4.2,
 }: ProductProps) {
   const addItem = useCartStore((state) => state.addItem);
   const { data: coupons } = useActiveCoupons();
+  const [added, setAdded] = useState(false);
 
-  // Calculate dynamic pricing
   const { bestCoupon, savings } = getBestCouponForProduct(coupons, price, id);
   const finalPrice = price - savings;
 
@@ -71,97 +67,99 @@ export default function ProductCard({
       quantity: 1,
       slug,
     });
+
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1500);
   };
 
   return (
     <Link href={`/shop/${slug}`} className="group block h-full w-full">
-      <div className="relative flex flex-col h-full bg-white rounded-2xl overflow-hidden border border-stone-100 transition-all duration-500 hover:shadow-[0_15px_40px_rgba(0,0,0,0.04)] hover:-translate-y-1 hover:border-stone-200/60">
-        
-        {/* IMAGE CONTAINER - CHANGED ASPECT RATIO HERE */}
-        <div className="relative aspect-[2/3] md:aspect-[3/4] w-full overflow-hidden bg-stone-50">
-          
-          {/* Main Image */}
+      <div className="relative flex flex-col h-full bg-white rounded-xl overflow-hidden border border-stone-200/80 transition-[border-color,box-shadow] duration-200 hover:border-stone-300 hover:shadow-[0_4px_16px_rgba(0,0,0,0.05)]">
+        {/* Image Container */}
+        <div className="relative aspect-[4/5] w-full overflow-hidden bg-stone-100">
           <Image
             src={image}
             alt={title}
             fill
             loader={imageKitLoader}
-            sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            sizes="(max-width: 768px) 50vw, 25vw"
+            className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
             priority={false}
           />
 
-          {/* Overlay Gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-          {/* TOP ACTIONS */}
-          <div className="absolute top-3 inset-x-3 flex justify-between items-start z-10">
-            <div className="flex flex-col gap-1.5">
-               {/* Sale Tag */}
-               {bestCoupon && (
-                <span className="bg-[#A98467] text-white text-[9px] md:text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md shadow-sm">
-                  {bestCoupon.discountType === "PERCENTAGE" 
-                    ? `-${bestCoupon.discountValue}%` 
-                    : `Save ₹${bestCoupon.discountValue}`}
-                </span>
-              )}
-               {/* Category Tag */}
-               <span className="bg-white/95 backdrop-blur-sm text-stone-700 text-[9px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-md shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden md:block border border-stone-100">
-                {category}
+          {/* Discount Badge */}
+          {bestCoupon && (
+            <div className="absolute top-3 left-3 z-10">
+              <span className="bg-[#7A2336] text-white text-xs font-medium px-2.5 py-1 rounded-md tabular-nums">
+                {bestCoupon.discountType === "PERCENTAGE"
+                  ? `-${bestCoupon.discountValue}%`
+                  : `Save ₹${bestCoupon.discountValue}`}
               </span>
             </div>
+          )}
 
-            {/* Wishlist Button */}
-            <button className="h-8 w-8 md:h-9 md:w-9 rounded-full bg-white/95 backdrop-blur-sm flex items-center justify-center text-stone-500 hover:bg-white hover:text-red-500 hover:scale-110 transition-all shadow-sm border border-stone-100/50">
-              <Heart className="w-4 h-4 md:w-4.5 md:h-4.5" />
-            </button>
-          </div>
-
-          {/* QUICK ADD BUTTON (Desktop) */}
-          <div className="absolute inset-x-3 bottom-3 translate-y-[120%] opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-out z-20 hidden md:block">
+          {/* Quick Add (Desktop Hover) */}
+          <div className="absolute inset-x-3 bottom-3 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-[transform,opacity] duration-200 ease-out z-20 hidden md:block">
             <Button
+              type="button"
               onClick={handleQuickAdd}
-              className="w-full bg-white/95 backdrop-blur-sm text-stone-900 hover:bg-[#5F6F52] hover:text-white shadow-md border-none font-bold h-10 rounded-xl tracking-wider text-[11px] uppercase transition-all duration-300"
+              className="w-full bg-white/95 text-stone-900 hover:bg-[#5F6F52] hover:text-white border border-stone-200/80 font-medium h-10 rounded-lg text-xs transition-colors active:scale-[0.98]"
             >
-              <Plus className="mr-1.5 h-3.5 w-3.5" /> Add to Cart
+              {added ? (
+                <>
+                  <Check strokeWidth={1.5} className="mr-1.5 h-4 w-4" /> Added to cart
+                </>
+              ) : (
+                <>
+                  <Plus strokeWidth={1.5} className="mr-1.5 h-4 w-4" /> Add to cart
+                </>
+              )}
             </Button>
           </div>
-          
-          {/* Mobile Quick Add (Always Visible/Easy Touch) */}
-          <button 
+
+          {/* Mobile Quick Add */}
+          <button
+            type="button"
+            aria-label={`Add ${title} to cart`}
             onClick={handleQuickAdd}
-            className="md:hidden absolute bottom-3 right-3 h-9 w-9 bg-white/95 text-stone-900 rounded-full shadow-md flex items-center justify-center border border-stone-150 active:scale-90 transition-transform z-20"
+            className="md:hidden absolute bottom-2.5 right-2.5 h-9 w-9 bg-white/95 text-stone-900 rounded-lg border border-stone-200/80 shadow-xs flex items-center justify-center active:scale-[0.96] transition-transform z-20"
           >
-            <Plus className="h-4.5 w-4.5 text-stone-700" />
+            {added ? (
+              <Check strokeWidth={1.5} className="h-4 w-4 text-[#5F6F52]" />
+            ) : (
+              <Plus strokeWidth={1.5} className="h-4 w-4 text-stone-800" />
+            )}
           </button>
         </div>
 
-        {/* TEXT CONTENT */}
+        {/* Text Content */}
         <div className="p-4 flex flex-col gap-2 flex-grow">
-          {/* Rating */}
-          <div className="flex items-center justify-between">
-            <span className="text-[9px] text-stone-400 font-bold tracking-widest uppercase md:hidden truncate max-w-[50%]">{category}</span>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs text-stone-500 truncate">{category}</span>
             <StarRating rating={rating} />
           </div>
 
-          {/* Title */}
-          <h3 className="font-serif text-base md:text-lg font-bold leading-snug text-stone-900 group-hover:text-[#5F6F52] transition-colors line-clamp-2">
+          <h3 className="font-serif text-lg font-medium leading-snug text-stone-900 group-hover:text-[#5F6F52] transition-colors line-clamp-2">
             {title}
           </h3>
-          
-          {/* Price */}
-          <div className="mt-auto pt-1 flex items-baseline gap-2">
+
+          <div className="mt-auto pt-1 flex items-baseline gap-2 tabular-nums">
             {savings > 0 ? (
               <>
-                <span className="text-base md:text-lg font-extrabold text-[#5F6F52]">₹{finalPrice.toLocaleString()}</span>
-                <span className="text-xs md:text-sm text-stone-400 line-through">₹{price.toLocaleString()}</span>
+                <span className="text-base font-semibold text-[#5F6F52]">
+                  ₹{finalPrice.toLocaleString()}
+                </span>
+                <span className="text-xs text-stone-400 line-through">
+                  ₹{price.toLocaleString()}
+                </span>
               </>
             ) : (
-              <span className="text-base md:text-lg font-extrabold text-stone-900">₹{price.toLocaleString()}</span>
+              <span className="text-base font-semibold text-stone-900">
+                ₹{price.toLocaleString()}
+              </span>
             )}
           </div>
         </div>
-        
       </div>
     </Link>
   );
