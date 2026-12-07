@@ -1,15 +1,14 @@
 "use client";
 
 import * as React from "react";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { m, AnimatePresence, Variants } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import api from "@/lib/axios";
-import { HeroSkeleton } from "@/components/skeletons/public-skeletons";
 import imageKitLoader from "@/lib/imagekit-loader";
+import { cn } from "@/lib/utils";
 
 // Interface must match DB schema + UI needs
 interface Slide {
@@ -23,59 +22,47 @@ interface Slide {
 }
 
 const slideVariants: Variants = {
-  enter: (direction: number) => ({
-    x: direction > 0 ? 1000 : -1000,
+  enter: {
     opacity: 0,
-  }),
+  },
   center: {
     zIndex: 1,
-    x: 0,
     opacity: 1,
   },
-  exit: (direction: number) => ({
+  exit: {
     zIndex: 0,
-    x: direction < 0 ? 1000 : -1000,
     opacity: 0,
-  }),
+  },
 };
 
 const textVariants: Variants = {
-  hidden: { y: 20, opacity: 0 },
+  hidden: { y: 10, opacity: 0 },
   visible: {
     y: 0,
     opacity: 1,
-    transition: { duration: 0.6, ease: "easeOut" }
+    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
 export default function Hero({ initialSlides = [] }: { initialSlides?: Slide[] }) {
-  const [slides, setSlides] = useState<Slide[]>(initialSlides);
-  const [loading, setLoading] = useState(false);
+  const slides = initialSlides;
   const [[page, direction], setPage] = useState([0, 0]);
-
-  // Sync internal state immediately if initialSlides prop updates from SSR/revalidation
-  useEffect(() => {
-    setSlides(initialSlides);
-    // Reset page to 0 if slides changed to avoid out of bounds
-    setPage([0, 0]);
-  }, [initialSlides]);
 
   const slideIndex = slides.length > 0 ? Math.abs(page % slides.length) : 0;
   const currentSlide = slides[slideIndex];
 
-  const paginate = useCallback((newDirection: number) => {
-    setPage([page + newDirection, newDirection]);
-  }, [page]);
+  const paginate = (newDirection: number) => {
+    setPage(([prevPage]) => [prevPage + newDirection, newDirection]);
+  };
 
   useEffect(() => {
-    if (slides.length <= 1) return; // Don't autoplay if 0 or 1 slide
+    if (slides.length <= 1) return;
     const timer = setInterval(() => {
-      paginate(1);
-    }, 5000);
+      setPage(([prevPage]) => [prevPage + 1, 1]);
+    }, 6000);
     return () => clearInterval(timer);
-  }, [paginate, slides.length]);
+  }, [slides.length]);
 
-  // Swipe logic helpers
   const swipeConfidenceThreshold = 10000;
   const swipePower = (offset: number, velocity: number) => {
     return Math.abs(offset) * velocity;
@@ -85,8 +72,11 @@ export default function Hero({ initialSlides = [] }: { initialSlides?: Slide[] }
     return null;
   }
 
+  const isCentered = currentSlide.align === "center";
+  const isRight = currentSlide.align === "right";
+
   return (
-    <section className="relative h-[80vh] md:h-screen w-full overflow-hidden bg-background">
+    <section className="relative h-[82vh] min-h-[560px] md:h-[90vh] w-full overflow-hidden bg-stone-900">
       <AnimatePresence initial={false} custom={direction} mode="popLayout">
         <m.div
           key={page}
@@ -96,12 +86,11 @@ export default function Hero({ initialSlides = [] }: { initialSlides?: Slide[] }
           animate="center"
           exit="exit"
           transition={{
-            x: { type: "spring", stiffness: 300, damping: 30 },
-            opacity: { duration: 0.2 },
+            opacity: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
           }}
           drag="x"
           dragConstraints={{ left: 0, right: 0 }}
-          dragElastic={1}
+          dragElastic={0.4}
           onDragEnd={(e, { offset, velocity }) => {
             const swipe = swipePower(offset.x, velocity.x);
             if (swipe < -swipeConfidenceThreshold) {
@@ -112,157 +101,170 @@ export default function Hero({ initialSlides = [] }: { initialSlides?: Slide[] }
           }}
           className="absolute inset-0 h-full w-full"
         >
-          {/* Background Image with Zoom Effect */}
+          {/* Background Image */}
           <div className="relative h-full w-full overflow-hidden">
-            <m.div
-              initial={{ scale: 1 }}
-              animate={{ scale: 1.1 }}
-              transition={{ duration: 10, ease: "linear" }}
-              className="relative h-full w-full"
-            >
-              <Image
-                src={currentSlide.image}
-                alt={currentSlide.title}
-                fill
-                loader={imageKitLoader}
-                sizes="100vw"
-                className="object-cover"
-                priority
-                fetchPriority="high"
-              />
-            </m.div>
-            {/* Moody Vignette & Dark Overlay to replicate mockup atmosphere */}
-            <div className="absolute inset-0 bg-black/45" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_15%,rgba(0,0,0,0.8)_100%)]" />
+            <Image
+              src={currentSlide.image}
+              alt={currentSlide.title}
+              fill
+              loader={imageKitLoader}
+              sizes="100vw"
+              className="object-cover"
+              priority
+              fetchPriority="high"
+            />
+            <div
+              className={cn(
+                "absolute inset-0",
+                isCentered
+                  ? "bg-black/45"
+                  : isRight
+                    ? "bg-gradient-to-l from-black/75 via-black/45 to-black/15"
+                    : "bg-gradient-to-r from-black/75 via-black/45 to-black/15"
+              )}
+            />
           </div>
 
           {/* Text Content */}
-          <div className="absolute inset-0 flex items-center justify-center text-center px-6 md:px-20">
-            <div className="max-w-5xl text-white pt-6 md:pt-10 mx-auto">
-              <m.div
-                key={`text-${page}`}
-                initial="hidden"
-                animate="visible"
-                variants={{
-                  hidden: {},
-                  visible: { transition: { staggerChildren: 0.15 } }
-                }}
+          <div className="absolute inset-0 flex items-center">
+            <div className="container mx-auto px-6 md:px-12 pt-16">
+              <div
+                className={cn(
+                  "max-w-2xl text-white",
+                  isCentered && "mx-auto text-center",
+                  isRight && "ml-auto text-right"
+                )}
               >
-                <m.p
-                  variants={textVariants}
-                  className="text-2xl md:text-3xl font-cursive text-[#D4AF37] mb-4 md:mb-6 drop-shadow-md"
+                <m.div
+                  key={`text-${page}`}
+                  initial="hidden"
+                  animate="visible"
+                  variants={{
+                    hidden: {},
+                    visible: { transition: { staggerChildren: 0.06 } },
+                  }}
                 >
-                  {currentSlide.title.toLowerCase().includes("anniversary")
-                    ? "✨ Celebrating 2 Years of Handcrafted Love ✨"
-                    : "Handcrafted Art & Decor • Est. 2024"}
-                </m.p>
+                  <m.p
+                    variants={textVariants}
+                    className="text-xs sm:text-sm font-medium text-stone-200 mb-3"
+                  >
+                    {currentSlide.title.toLowerCase().includes("anniversary")
+                      ? "2nd anniversary collection · Code ANNIV20 for up to 20% off"
+                      : "Handcrafted art & decor · Made in India"}
+                  </m.p>
 
-                <m.h1
-                  variants={textVariants}
-                  className="mb-6 md:mb-8 font-serif text-5xl sm:text-6xl md:text-8xl lg:text-[6rem] font-normal leading-[1.05] tracking-tight text-white drop-shadow-2xl max-w-4xl mx-auto"
-                >
-                  {currentSlide.title}
-                </m.h1>
+                  <m.h1
+                    variants={textVariants}
+                    className="mb-4 md:mb-6 font-serif text-4xl sm:text-5xl md:text-7xl font-normal leading-[1.06] tracking-[-0.02em] text-white"
+                  >
+                    {currentSlide.title}
+                  </m.h1>
 
-                <m.p
-                  variants={textVariants}
-                  className="mb-6 md:mb-8 text-sm sm:text-base md:text-lg font-light leading-relaxed text-white/90 mx-auto max-w-lg md:max-w-xl tracking-wide drop-shadow-md"
-                >
-                  {currentSlide.subtitle}
-                </m.p>
+                  {currentSlide.subtitle && (
+                    <m.p
+                      variants={textVariants}
+                      className={cn(
+                        "mb-8 text-base md:text-lg font-normal leading-relaxed text-stone-200 max-w-xl",
+                        isCentered && "mx-auto",
+                        isRight && "ml-auto"
+                      )}
+                    >
+                      {currentSlide.subtitle}
+                    </m.p>
+                  )}
 
-                {currentSlide.title.toLowerCase().includes("anniversary") && (
                   <m.div
                     variants={textVariants}
-                    className="mb-8 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-medium tracking-wide shadow-lg"
+                    className={cn(
+                      "flex flex-col sm:flex-row items-stretch sm:items-center gap-3",
+                      isCentered && "justify-center",
+                      isRight && "justify-end"
+                    )}
                   >
-                    <span>🎁 Use Code: <strong className="font-mono text-[#FACC15]">ANNIV20</strong> for up to 20% OFF</span>
-                  </m.div>
-                )}
+                    <Button
+                      asChild
+                      size="lg"
+                      className="h-12 rounded-lg bg-[#FAF8F5] text-stone-900 hover:bg-white px-6 text-sm font-medium transition-colors active:scale-[0.98]"
+                    >
+                      <Link href="/shop">
+                        {currentSlide.cta || "Shop collection"}
+                      </Link>
+                    </Button>
 
-                <m.div
-                  variants={textVariants}
-                  className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6"
-                >
-                  <Button
-                    asChild
-                    size="lg"
-                    className="w-full sm:w-auto h-12 md:h-13 rounded-none border border-white/50 bg-transparent text-white px-8 text-xs md:text-sm font-bold uppercase tracking-[0.2em] transition-all duration-300 hover:bg-white hover:text-stone-950 hover:border-white active:scale-98"
-                  >
-                    <Link href="/shop">
-                      {currentSlide.cta || "Shop Collection"}
-                    </Link>
-                  </Button>
-                  
-                  <Button
-                    asChild
-                    size="lg"
-                    className="w-full sm:w-auto h-12 md:h-13 rounded-none border border-white/30 bg-transparent text-white px-8 text-xs md:text-sm font-bold uppercase tracking-[0.2em] transition-all duration-300 hover:bg-[#5F6F52] hover:text-white hover:border-[#5F6F52] active:scale-98"
-                  >
-                    <Link href="/workshops">
-                      Explore Workshops
-                    </Link>
-                  </Button>
+                    <Button
+                      asChild
+                      size="lg"
+                      variant="outline"
+                      className="h-12 rounded-lg border-white/35 bg-black/25 text-white hover:bg-white/15 hover:text-white px-6 text-sm font-medium transition-colors active:scale-[0.98]"
+                    >
+                      <Link href="/workshops">
+                        Explore workshops
+                      </Link>
+                    </Button>
+                  </m.div>
                 </m.div>
-              </m.div>
+              </div>
             </div>
           </div>
         </m.div>
       </AnimatePresence>
 
-      {/* Navigation Buttons */}
+      {/* Navigation Controls */}
       {slides.length > 1 && (
         <>
-          <div className="absolute bottom-12 right-12 z-20 hidden flex-col gap-4 md:flex">
-            <div className="flex gap-4">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-14 w-14 rounded-full border border-white/20 bg-black/20 text-white backdrop-blur-md transition-all hover:bg-white hover:text-black hover:border-transparent hover:scale-110"
-                onClick={() => paginate(-1)}
-              >
-                <ArrowLeft className="h-6 w-6" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-14 w-14 rounded-full border border-white/20 bg-black/20 text-white backdrop-blur-md transition-all hover:bg-white hover:text-black hover:border-transparent hover:scale-110"
-                onClick={() => paginate(1)}
-              >
-                <ArrowRight className="h-6 w-6" />
-              </Button>
-            </div>
+          <div className="absolute bottom-8 right-6 md:right-12 z-20 hidden md:flex items-center gap-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Previous slide"
+              className="h-10 w-10 rounded-lg border border-white/25 bg-black/30 text-white hover:bg-white hover:text-stone-900 transition-colors"
+              onClick={() => paginate(-1)}
+            >
+              <ArrowLeft strokeWidth={1.5} className="h-4 w-4" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Next slide"
+              className="h-10 w-10 rounded-lg border border-white/25 bg-black/30 text-white hover:bg-white hover:text-stone-900 transition-colors"
+              onClick={() => paginate(1)}
+            >
+              <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
+            </Button>
           </div>
 
           {/* Mobile Navigation */}
           <Button
             variant="ghost"
             size="icon"
-            className="absolute left-4 top-1/2 z-10 -translate-y-1/2 md:hidden text-white/70 hover:text-white"
+            aria-label="Previous slide"
+            className="absolute left-3 top-1/2 z-10 -translate-y-1/2 md:hidden text-white/80 hover:text-white hover:bg-black/20"
             onClick={() => paginate(-1)}
           >
-            <ArrowLeft className="h-8 w-8" />
+            <ArrowLeft strokeWidth={1.5} className="h-5 w-5" />
           </Button>
           <Button
             variant="ghost"
             size="icon"
-            className="absolute right-4 top-1/2 z-10 -translate-y-1/2 md:hidden text-white/70 hover:text-white"
+            aria-label="Next slide"
+            className="absolute right-3 top-1/2 z-10 -translate-y-1/2 md:hidden text-white/80 hover:text-white hover:bg-black/20"
             onClick={() => paginate(1)}
           >
-            <ArrowRight className="h-8 w-8" />
+            <ArrowRight strokeWidth={1.5} className="h-5 w-5" />
           </Button>
 
           {/* Pagination Indicators */}
-          <div className="absolute bottom-12 left-12 z-20 flex gap-4 md:bottom-16">
+          <div className="absolute bottom-8 left-6 md:left-12 z-20 flex items-center gap-2">
             {slides.map((_, index) => (
               <button
                 key={index}
+                aria-label={`Go to slide ${index + 1}`}
                 onClick={() => setPage([index, index > slideIndex ? 1 : -1])}
-                className="group relative h-1 overflow-hidden rounded-full bg-white/30 transition-all duration-500"
-                style={{ width: index === slideIndex ? "4rem" : "2rem" }}
-              >
-                <span className={`absolute left-0 top-0 h-full bg-white transition-all duration-500 ${index === slideIndex ? "w-full" : "w-0 group-hover:w-full"}`} />
-              </button>
+                className={cn(
+                  "h-1.5 rounded-full transition-[width,background-color] duration-200",
+                  index === slideIndex ? "w-8 bg-white" : "w-3 bg-white/40 hover:bg-white/70"
+                )}
+              />
             ))}
           </div>
         </>

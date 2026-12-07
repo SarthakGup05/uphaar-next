@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { ArrowRight, Truck, Gift, ShieldCheck, Palette } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
-import { Button } from "@/components/ui/button";
 import api from "@/lib/axios";
 import { ProductGridSkeleton } from "@/components/skeletons/public-skeletons";
 
@@ -16,6 +16,29 @@ interface Product {
   image: string;
 }
 
+const VALUE_PILLARS = [
+  {
+    icon: Palette,
+    title: "Handcrafted in India",
+    description: "Poured and finished in small studio batches",
+  },
+  {
+    icon: Truck,
+    title: "Free shipping over ₹1,999",
+    description: "Safe pan-India delivery with careful cushioning",
+  },
+  {
+    icon: Gift,
+    title: "Gift-ready packaging",
+    description: "Complimentary note cards on hamper orders",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Direct studio support",
+    description: "Custom colors and bulk orders via WhatsApp",
+  },
+];
+
 export default function FeaturedCollection() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -23,8 +46,6 @@ export default function FeaturedCollection() {
   useEffect(() => {
     const fetchFeatured = async () => {
       try {
-        // Fetch all products and slice the first 4 for "Featured"
-        // In a real app, you'd have a ?featured=true query param
         const { data } = await api.get("/products");
         if (Array.isArray(data)) {
           setProducts(data.slice(0, 4));
@@ -40,18 +61,28 @@ export default function FeaturedCollection() {
   }, []);
 
   return (
-    <section className="bg-secondary/5 py-12 md:py-16">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col items-center text-center mb-8 md:mb-10">
-          <span className="text-2xl text-[#A98467] mb-2 block font-cursive">Handpicked Favorites</span>
-          <h2 className="font-serif text-3xl font-bold md:text-4xl text-stone-900 tracking-tight">Weekly Best Sellers</h2>
-          <div className="h-[2px] w-12 bg-[#5F6F52] mt-4 rounded-full" />
+    <section className="bg-white border-t border-stone-200/70 py-16 md:py-24">
+      <div className="container mx-auto px-6 md:px-12">
+        <div className="mb-10 md:mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p className="text-sm font-medium text-[#5F6F52] mb-2">Studio favorites</p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-medium text-stone-900 tracking-tight">
+              Best sellers
+            </h2>
+          </div>
+          <Link
+            href="/shop"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-stone-700 hover:text-stone-900 transition-colors"
+          >
+            <span>View all products</span>
+            <ArrowRight strokeWidth={1.5} className="h-4 w-4" />
+          </Link>
         </div>
 
         {loading ? (
           <ProductGridSkeleton count={4} />
         ) : (
-          <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 lg:gap-8">
+          <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-4">
             {products.map((product) => (
               <ProductCard
                 key={product.id}
@@ -66,12 +97,22 @@ export default function FeaturedCollection() {
           </div>
         )}
 
-        <div className="mt-8 md:mt-10 flex justify-center">
-          <Link href="/shop">
-            <Button variant="outline" size="lg" className="px-8 border-primary text-primary hover:bg-primary hover:text-white">
-              View All Products
-            </Button>
-          </Link>
+        {/* E-Commerce Value Strip */}
+        <div className="mt-16 pt-12 border-t border-stone-200/70 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {VALUE_PILLARS.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <div key={pillar.title} className="flex items-start gap-3">
+                <div className="shrink-0 h-9 w-9 rounded-lg bg-[#FAF8F5] border border-stone-200/80 flex items-center justify-center text-stone-700">
+                  <Icon strokeWidth={1.5} className="h-[18px] w-[18px]" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-medium text-stone-900">{pillar.title}</h3>
+                  <p className="text-xs text-stone-500 mt-1 leading-relaxed">{pillar.description}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
