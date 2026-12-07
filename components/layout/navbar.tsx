@@ -3,22 +3,22 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import Link from "next/link";
-import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { Menu, Search, ShoppingBag, X, ChevronDown, Instagram, Facebook, Gift } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { Menu, Search, X, ChevronDown, Instagram, Facebook, Gift } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { CartSheet } from "@/components/Cartsheet";
-import { cn } from "@/lib/utils"; // Assuming you have a standard shadcn utils file
+import { cn } from "@/lib/utils";
 
 // --- Configuration ---
 const SHOP_CATEGORIES = [
   { name: "Resin Art", href: "/shop?category=resin" },
   { name: "Scented Candles", href: "/shop?category=candles" },
-  { name: "Concrete Décor", href: "/shop?category=concrete" },
-  { name: "Gift Hampers", href: "/shop?category=gifts" },
+  { name: "Concrete Decor", href: "/shop?category=concrete%20decor" },
+  { name: "Gift Hampers", href: "/shop?category=gift%20hampers" },
+  { name: "DIY Kits", href: "/shop?category=diy" },
   { name: "Workshops", href: "/workshops" },
-  { name: "Shop All", href: "/shop" },
+  { name: "Shop all", href: "/shop" },
 ];
 
 const MAIN_LINKS = [
@@ -29,10 +29,23 @@ const MAIN_LINKS = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const isHome = pathname === "/";
   const [isScrolled, setIsScrolled] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const { scrollY } = useScroll();
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = searchQuery.trim();
+    setIsSearchOpen(false);
+    if (trimmed) {
+      router.push(`/shop?q=${encodeURIComponent(trimmed)}`);
+    } else {
+      router.push("/shop");
+    }
+  };
 
   // Handle Scroll Appearance
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -58,34 +71,28 @@ export default function Navbar() {
               : "bg-white/80 backdrop-blur-md border-stone-200/40 py-2.5 md:py-3.5 text-stone-900"
         )}
       >
-        {/* Announcement Bar - Slim & Elegant (Stacked inside header to avoid overlap) */}
+        {/* Announcement Bar */}
         <AnimatePresence>
           {!isScrolled && (
             <motion.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className={cn(
-                "w-full overflow-hidden border-b transition-colors duration-500 mb-2 md:mb-3",
-                isHome ? "bg-white/5 border-white/5 text-white" : "bg-stone-900 border-stone-800 text-white"
+                "w-full overflow-hidden border-b transition-colors duration-200 mb-2",
+                isHome ? "bg-black/25 border-white/10 text-white" : "bg-stone-900 border-stone-800 text-stone-100"
               )}
             >
-              <div className="container mx-auto flex items-center justify-center h-7 md:h-8 px-4 text-center">
+              <div className="container mx-auto flex items-center justify-center h-8 px-4 text-center">
                 <Link
                   href="/shop"
-                  className="hover:opacity-90 transition-opacity flex items-center gap-1.5 md:gap-2"
+                  className="hover:opacity-85 transition-opacity flex items-center gap-2 text-xs font-normal"
                 >
-                  <motion.p
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="text-[10px] md:text-[11px] font-medium tracking-[0.15em] uppercase flex items-center gap-1.5 md:gap-2"
-                  >
-                    <span className="text-[#FACC15]">✨</span>
-                    <span>2nd Anniversary Special: Up to 20% OFF with code ANNIV20</span>
-                    <span className="hidden sm:inline opacity-70">• Free Shipping over ₹1,999</span>
-                    <span className="underline underline-offset-2 ml-1 text-xs">Shop Now &rarr;</span>
-                  </motion.p>
+                  <span>2nd anniversary: up to 20% off with code <span className="font-mono font-medium">ANNIV20</span></span>
+                  <span className="hidden sm:inline text-white/60">·</span>
+                  <span className="hidden sm:inline text-white/80">Free shipping over ₹1,999</span>
+                  <span className="underline underline-offset-4 ml-1 font-medium">Shop now</span>
                 </Link>
               </div>
             </motion.div>
@@ -93,7 +100,7 @@ export default function Navbar() {
         </AnimatePresence>
 
         <div className="container mx-auto px-6 md:px-12 h-full">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between h-12">
 
             {/* LEFT: Mobile Menu & Desktop Nav */}
             <div className="flex-1 flex items-center justify-start">
@@ -108,26 +115,26 @@ export default function Navbar() {
                   <NavLink key={link.name} href={link.href} isDark={isHome && !isScrolled}>{link.name}</NavLink>
                 ))}
 
-                {/* Shop Dropdown Trigger - Simple Hover */}
+                {/* Shop Dropdown Trigger */}
                 <div className="group relative h-full flex items-center">
                   <Link 
                     href="/shop" 
                     className={cn(
-                      "flex items-center gap-1 text-xs font-bold uppercase tracking-widest transition-colors py-2",
-                      isHome && !isScrolled ? "text-white/80 hover:text-white" : "text-stone-600 hover:text-black"
+                      "flex items-center gap-1 text-sm font-medium transition-colors py-2",
+                      isHome && !isScrolled ? "text-white/90 hover:text-white" : "text-stone-700 hover:text-stone-900"
                     )}
                   >
-                    Shop <ChevronDown className="w-3 h-3 opacity-50" />
+                    Shop <ChevronDown className="w-3.5 h-3.5 opacity-60" />
                   </Link>
 
                   {/* Dropdown Content */}
-                  <div className="absolute top-full left-0 pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-1.5 z-50">
-                    <div className="w-60 bg-white/95 backdrop-blur-md border border-stone-100 shadow-[0_10px_40px_rgba(0,0,0,0.08)] rounded-xl p-4 flex flex-col gap-1.5">
+                  <div className="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-[opacity,transform] duration-200 transform group-hover:translate-y-0 translate-y-1 z-50">
+                    <div className="w-56 bg-white border border-stone-200/80 shadow-[0_8px_24px_rgba(0,0,0,0.06)] rounded-xl p-2 flex flex-col gap-0.5">
                       {SHOP_CATEGORIES.map((cat) => (
                         <Link
                           key={cat.name}
                           href={cat.href}
-                          className="text-sm text-stone-600 hover:text-[#5F6F52] hover:pl-2.5 transition-all duration-300 block py-1.5 font-medium rounded-md hover:bg-stone-50/50"
+                          className="text-sm text-stone-700 hover:text-stone-900 hover:bg-stone-100/80 transition-colors block px-3 py-2 font-medium rounded-lg"
                         >
                           {cat.name}
                         </Link>
@@ -140,30 +147,20 @@ export default function Navbar() {
 
             {/* CENTER: Logo */}
             <div className="flex-0 flex justify-center absolute left-1/2 transform -translate-x-1/2">
-              <Link href="/" className="flex items-center gap-2 group transition-all duration-300">
+              <Link href="/" className="flex items-center gap-2.5 group transition-opacity duration-200 hover:opacity-85">
                 <Gift 
                   strokeWidth={1.5} 
                   className={cn(
-                    "w-6 h-6 sm:w-7 sm:h-7 transition-colors duration-300",
-                    isHome && !isScrolled ? "text-white group-hover:text-white/80" : "text-[#5F6F52] group-hover:text-[#3A4D39]"
+                    "w-5 h-5 sm:w-6 sm:h-6 transition-colors duration-200",
+                    isHome && !isScrolled ? "text-white" : "text-[#5F6F52]"
                   )} 
                 />
-                <div className="flex flex-col leading-[1.1] items-start text-left">
-                  <span className={cn(
-                    "font-serif font-bold tracking-widest uppercase transition-all duration-300",
-                    isScrolled ? "text-[11px] sm:text-xs" : "text-sm sm:text-base",
-                    isHome && !isScrolled ? "text-white group-hover:text-white/80" : "text-stone-800 group-hover:text-[#5F6F52]"
-                  )}>
-                    The Uphaar
-                  </span>
-                  <span className={cn(
-                    "font-serif font-light tracking-[0.25em] uppercase transition-all duration-300 mt-0.5",
-                    isScrolled ? "text-[9px] sm:text-[10px]" : "text-[11px] sm:text-xs",
-                    isHome && !isScrolled ? "text-white/75 group-hover:text-white/65" : "text-stone-500 group-hover:text-[#5F6F52]"
-                  )}>
-                    Box
-                  </span>
-                </div>
+                <span className={cn(
+                  "font-serif font-medium tracking-tight transition-colors duration-200 text-lg sm:text-xl whitespace-nowrap",
+                  isHome && !isScrolled ? "text-white" : "text-stone-900"
+                )}>
+                  The Uphaar Box
+                </span>
               </Link>
             </div>
 
@@ -174,21 +171,23 @@ export default function Navbar() {
               <Link
                 href="/contact"
                 className={cn(
-                  "hidden md:block text-xs font-bold uppercase tracking-widest transition-colors",
-                  isHome && !isScrolled ? "text-white/80 hover:text-white" : "text-stone-600 hover:text-black"
+                  "hidden md:block text-sm font-medium transition-colors",
+                  isHome && !isScrolled ? "text-white/90 hover:text-white" : "text-stone-700 hover:text-stone-900"
                 )}
               >
                 Contact
               </Link>
 
               <button
+                type="button"
+                aria-label="Search products"
                 onClick={() => setIsSearchOpen(!isSearchOpen)}
                 className={cn(
-                  "transition-colors",
-                  isHome && !isScrolled ? "text-white hover:text-white/85" : "text-stone-800 hover:text-stone-500"
+                  "p-1.5 rounded-lg transition-colors",
+                  isHome && !isScrolled ? "text-white hover:bg-white/10" : "text-stone-800 hover:bg-stone-100"
                 )}
               >
-                <Search strokeWidth={1.5} className="w-5 h-5" />
+                <Search strokeWidth={1.5} className="w-[18px] h-[18px]" />
               </button>
 
               <CartSheet
@@ -206,27 +205,34 @@ export default function Navbar() {
         <AnimatePresence>
           {isSearchOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -10 }}
+              initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className="absolute left-6 right-6 top-full z-50 overflow-hidden glassmorphism shadow-[0_10px_45px_rgba(0,0,0,0.06)] mt-2 rounded-2xl"
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute left-4 right-4 md:left-12 md:right-12 top-full z-50 overflow-hidden bg-white border border-stone-200/80 shadow-[0_8px_24px_rgba(0,0,0,0.08)] mt-2 rounded-xl"
             >
-              <div className="container mx-auto px-6 py-4 flex items-center gap-4">
-                <Search className="w-5 h-5 text-stone-400" />
+              <form onSubmit={handleSearchSubmit} className="container mx-auto px-4 py-3 flex items-center gap-3">
+                <Search strokeWidth={1.5} className="w-[18px] h-[18px] text-stone-400 shrink-0" />
                 <input
                   type="text"
-                  placeholder="Search for gifts, candles, art..."
-                  className="w-full bg-transparent border-none text-base placeholder:text-stone-400 focus:ring-0 text-stone-900 font-sans outline-none"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search products"
+                  className="w-full bg-transparent border-none text-sm placeholder:text-stone-400 focus:ring-0 text-stone-900 font-sans outline-none"
                   autoFocus
                 />
+                <Button type="submit" size="sm" variant="secondary" className="h-8 rounded-lg text-xs px-3 bg-stone-900 text-white hover:bg-stone-800">
+                  Search
+                </Button>
                 <button 
+                  type="button"
+                  aria-label="Close search"
                   onClick={() => setIsSearchOpen(false)}
-                  className="p-1 rounded-full hover:bg-stone-100 transition-colors"
+                  className="p-1.5 rounded-lg hover:bg-stone-100 transition-colors"
                 >
-                  <X className="w-5 h-5 text-stone-400 hover:text-stone-800" />
+                  <X strokeWidth={1.5} className="w-[18px] h-[18px] text-stone-500" />
                 </button>
-              </div>
+              </form>
             </motion.div>
           )}
         </AnimatePresence>
@@ -242,14 +248,14 @@ function NavLink({ href, children, isDark }: { href: string; children: React.Rea
     <Link
       href={href}
       className={cn(
-        "relative text-xs font-bold uppercase tracking-[0.2em] transition-colors duration-300 group py-2",
-        isDark ? "text-white/85 hover:text-white" : "text-stone-600 hover:text-stone-900"
+        "relative text-sm font-medium transition-colors duration-200 group py-2",
+        isDark ? "text-white/90 hover:text-white" : "text-stone-700 hover:text-stone-900"
       )}
     >
       {children}
       <span
         className={cn(
-          "absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[1.5px] transition-all duration-300 ease-out group-hover:w-full",
+          "absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[1.5px] transition-[width] duration-200 ease-out group-hover:w-full",
           isDark ? "bg-white" : "bg-[#5F6F52]"
         )}
       />
@@ -293,24 +299,24 @@ function MobileMenu({ isDark }: { isDark?: boolean }) {
       <SheetContent side="left" className="w-[300px] border-r-stone-100 bg-white/95 backdrop-blur-sm p-0 flex flex-col">
 
         {/* Mobile Header */}
-        <div className="p-8 pb-4 border-b border-stone-100">
-          <h2 className="font-serif text-2xl text-stone-900">THE UPHAAR BOX</h2>
-          <p className="text-[10px] uppercase tracking-widest text-stone-500 mt-1">Artisanal Decor</p>
+        <div className="p-6 pb-4 border-b border-stone-200/80">
+          <h2 className="font-serif text-xl font-medium text-stone-900">The Uphaar Box</h2>
+          <p className="text-xs text-stone-500 mt-1">Handcrafted art and gifts</p>
         </div>
 
         {/* Scrollable Links Area */}
-        <div className="flex-1 overflow-y-auto py-6 px-8 flex flex-col gap-6">
-          <div className="flex flex-col gap-4">
-            <span className="text-xs font-bold text-stone-400 uppercase tracking-widest mb-2">Menu</span>
+        <div className="flex-1 overflow-y-auto py-6 px-6 flex flex-col gap-6">
+          <div className="flex flex-col gap-3">
+            <span className="text-xs font-medium text-stone-400 mb-1">Menu</span>
             {MAIN_LINKS.map((link) => (
               <MobileLink key={link.href} href={link.href}>{link.name}</MobileLink>
             ))}
           </div>
 
-          <div className="h-px bg-stone-100 w-full my-2" />
+          <div className="h-px bg-stone-200/80 w-full" />
 
-          <div className="flex flex-col gap-4">
-            <span className="text-xs font-bold text-stone-400 uppercase tracking-widest mb-2">Collections</span>
+          <div className="flex flex-col gap-3">
+            <span className="text-xs font-medium text-stone-400 mb-1">Collections</span>
             {SHOP_CATEGORIES.map((cat) => (
               <MobileLink key={cat.href} href={cat.href} isSub>{cat.name}</MobileLink>
             ))}
@@ -318,12 +324,12 @@ function MobileMenu({ isDark }: { isDark?: boolean }) {
         </div>
 
         {/* Mobile Footer */}
-        <div className="p-8 border-t border-stone-100 bg-stone-50">
-          <div className="flex gap-4 mb-6">
-            <Instagram className="w-5 h-5 text-stone-600" />
-            <Facebook className="w-5 h-5 text-stone-600" />
+        <div className="p-6 border-t border-stone-200/80 bg-stone-50">
+          <div className="flex gap-4 mb-4">
+            <Instagram strokeWidth={1.5} className="w-5 h-5 text-stone-600" />
+            <Facebook strokeWidth={1.5} className="w-5 h-5 text-stone-600" />
           </div>
-          <p className="text-xs text-stone-400">© 2024 The Uphaar Box</p>
+          <p className="text-xs text-stone-500">© {new Date().getFullYear()} The Uphaar Box</p>
         </div>
 
       </SheetContent>

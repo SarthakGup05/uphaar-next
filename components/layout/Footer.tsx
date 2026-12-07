@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Instagram, Facebook, Mail, Gift, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -50,12 +49,12 @@ export default function Footer() {
           <div className="space-y-4">
             <h3 className="font-serif text-lg font-medium text-foreground">Shop</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              {/* Updated links to match the Shop Page filtering logic */}
               <li><Link href="/shop?category=resin" className="hover:text-primary transition-colors">Resin Art</Link></li>
               <li><Link href="/shop?category=candles" className="hover:text-primary transition-colors">Scented Candles</Link></li>
-              <li><Link href="/shop?category=concrete" className="hover:text-primary transition-colors">Concrete Décor</Link></li>
-              <li><Link href="/shop?category=gifts" className="hover:text-primary transition-colors">Gift Hampers</Link></li>
-              <li><Link href="/shop" className="hover:text-primary transition-colors">View All</Link></li>
+              <li><Link href="/shop?category=concrete%20decor" className="hover:text-primary transition-colors">Concrete Decor</Link></li>
+              <li><Link href="/shop?category=gift%20hampers" className="hover:text-primary transition-colors">Gift Hampers</Link></li>
+              <li><Link href="/shop?category=diy" className="hover:text-primary transition-colors">DIY Kits</Link></li>
+              <li><Link href="/shop" className="hover:text-primary transition-colors">View all</Link></li>
             </ul>
           </div>
 
